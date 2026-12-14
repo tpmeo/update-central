@@ -1,0 +1,3668 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title id="pageTitle">Samsung Sales Portal</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      background-image:
+        radial-gradient(at 10% 0%, rgba(37, 99, 235, 0.05) 0px, transparent 50%),
+        radial-gradient(at 90% 4%, rgba(79, 70, 229, 0.05) 0px, transparent 48%);
+      color: #0f172a;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      box-shadow:
+        0 8px 24px -16px rgba(15, 23, 42, 0.14),
+        0 1px 3px rgba(15, 23, 42, 0.05);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(148, 163, 184, 0.65);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.2s ease-out both;
+    }
+
+    .bottom-nav-dock {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(203, 213, 225, 0.95);
+      box-shadow:
+        0 12px 28px -8px rgba(15, 23, 42, 0.16),
+        0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+
+    .nav-pill-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      padding: 0.45rem 0.25rem;
+      border-radius: 0.75rem;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-pill-btn svg {
+      width: 1.05rem;
+      height: 1.05rem;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-pill-active-search,
+    .nav-pill-active-dealers,
+    .nav-pill-active-st,
+    .nav-pill-active-so,
+    .nav-pill-active-kpi {
+      color: #ffffff;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      box-shadow:
+        0 6px 14px -4px rgba(15, 23, 42, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .nav-pill-active-search svg,
+    .nav-pill-active-dealers svg,
+    .nav-pill-active-st svg,
+    .nav-pill-active-so svg,
+    .nav-pill-active-kpi svg {
+      transform: scale(1.06);
+    }
+
+    .nav-pill-idle {
+      color: #64748b;
+      background: transparent;
+    }
+
+    .nav-pill-idle:hover {
+      color: #0f172a;
+      background: #f1f5f9;
+    }
+
+    .nav-pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .model-code {
+      font-family: 'Inter', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      letter-spacing: 0.015em;
+      font-variant-ligatures: none;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .st-rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.65rem;
+      height: 1.65rem;
+      padding: 0 0.4rem;
+      border-radius: 0.5rem;
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      flex-shrink: 0;
+    }
+
+    .st-model-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      padding: 0.32rem 0.6rem;
+      border-radius: 0.625rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 0.7rem;
+      line-height: 1.25;
+      color: #0f172a;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .st-model-pill:hover {
+      border-color: #93c5fd;
+      background: #eff6ff;
+    }
+
+    .st-qty-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.06rem 0.38rem;
+      border-radius: 9999px;
+      background: #e0e7ff;
+      color: #1e40af;
+      font-weight: 800;
+      font-size: 0.66rem;
+    }
+
+    .st-total-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.12rem 0.5rem;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+      color: #1d4ed8;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      font-size: 0.65rem;
+      font-weight: 500;
+      white-space: nowrap;
+      width: fit-content;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .st-total-pill strong {
+      color: #1e3a8a;
+      font-weight: 800;
+      font-size: 0.7rem;
+    }
+
+    .st-dealer-row {
+      border-bottom: 1.5px solid #e2e8f0;
+      background-color: #ffffff;
+    }
+
+    .st-dealer-row:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    .st-dealer-row:last-child {
+      border-bottom: none;
+    }
+
+    .dealer-th-mcs {
+      background-color: #f8fafc;
+      color: #0f172a;
+      border-right: 1px solid #e2e8f0;
+    }
+
+    .dealer-th-channel {
+      background-color: #eff6ff;
+      color: #1e3a8a;
+      border-right: 1px solid #bfdbfe;
+    }
+
+    .dealer-th-rep {
+      background-color: #f1f5f9;
+      color: #334155;
+    }
+
+    .model-code {
+      font-family: 'Inter', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      letter-spacing: 0.015em;
+      font-variant-ligatures: none;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .st-rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.65rem;
+      height: 1.65rem;
+      padding: 0 0.4rem;
+      border-radius: 0.5rem;
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fde68a;
+      flex-shrink: 0;
+    }
+
+    .st-model-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      padding: 0.32rem 0.6rem;
+      border-radius: 0.625rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 0.7rem;
+      line-height: 1.25;
+      color: #0f172a;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .st-model-pill:hover {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .st-qty-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.06rem 0.38rem;
+      border-radius: 9999px;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 800;
+      font-size: 0.66rem;
+    }
+
+    .st-total-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.12rem 0.5rem;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+      color: #ea580c;
+      border: 1px solid rgba(251, 146, 60, 0.35);
+      font-size: 0.65rem;
+      font-weight: 500;
+      white-space: nowrap;
+      width: fit-content;
+      box-shadow: 0 1px 2px rgba(234, 88, 12, 0.05);
+    }
+
+    .st-total-pill strong {
+      color: #c2410c;
+      font-weight: 800;
+      font-size: 0.7rem;
+    }
+
+    .st-dealer-row {
+      border-bottom: 2px solid #e2e8f0;
+      background-color: #ffffff;
+    }
+
+    .st-dealer-row:nth-child(even) {
+      background-color: #fcfcfd;
+    }
+
+    .st-dealer-row:last-child {
+      border-bottom: none;
+    }
+
+    .dealer-th-mcs {
+      background-color: #f8fafc;
+      color: #0f172a;
+      border-right: 1px solid #e2e8f0;
+    }
+
+    .dealer-th-channel {
+      background-color: #eff6ff;
+      color: #1e3a8a;
+      border-right: 1px solid #bfdbfe;
+    }
+
+    .dealer-th-rep {
+      background-color: #f0fdfa;
+      color: #115e59;
+    }
+
+    .kpi-progress-track {
+      width: 100%;
+      height: 0.375rem;
+      border-radius: 9999px;
+      background-color: #e2e8f0;
+      overflow: hidden;
+      margin-top: 0.25rem;
+    }
+
+    .kpi-progress-fill {
+      height: 100%;
+      border-radius: 9999px;
+      transition: width 0.3s ease;
+    }
+
+    .kpi-master-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(203, 213, 225, 0.9);
+      box-shadow: 0 14px 30px -18px rgba(15, 23, 42, 0.14);
+    }
+
+    .kpi-sr-card {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid #94a3b8;
+      border-radius: 0;
+      box-shadow: none;
+      padding-top: 0.75rem;
+      padding-bottom: 0.9rem;
+      transition: background-color 0.16s ease;
+    }
+
+    .kpi-sr-card:first-child {
+      padding-top: 0.35rem;
+    }
+
+    .kpi-sr-card:last-child {
+      border-bottom: 1.5px solid #cbd5e1;
+      padding-bottom: 0.75rem;
+    }
+
+    .kpi-sr-card:hover {
+      background: rgba(248, 250, 252, 0.85);
+    }
+
+    .kpi-sr-total-row {
+      margin-top: 0.45rem;
+      padding: 0.7rem 0.55rem;
+      border-top: 2px solid #94a3b8;
+      background: #f1f5f9;
+      border-radius: 0.75rem;
+    }
+
+    .kpi-sr-pill-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.35rem;
+    }
+
+    .kpi-sr-header-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.35rem;
+      padding: 0.5rem 0.5rem 0;
+      background: #ffffff;
+      border-bottom: 2px solid #94a3b8;
+    }
+
+    .kpi-sr-header-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.32rem 0.15rem 0.48rem;
+      font-size: 0.6875rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #1e293b;
+      border-bottom: 2.5px solid #64748b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .kpi-sr-seg {
+      border-radius: 0.5rem;
+      padding: 0.36rem 0.25rem;
+      background: transparent;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.18rem;
+      min-width: 0;
+    }
+
+    .kpi-sr-mini-bar {
+      width: 100%;
+      height: 0.2rem;
+      border-radius: 9999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .kpi-sr-mini-fill {
+      height: 100%;
+      border-radius: 9999px;
+    }
+
+    .kpi-mode-toggle {
+      display: inline-flex;
+      padding: 0.2rem;
+      border-radius: 0.875rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      gap: 0.2rem;
+    }
+
+    .kpi-mode-btn {
+      padding: 0.28rem 0.65rem;
+      border-radius: 0.65rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.82);
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+
+    .kpi-mode-btn-active {
+      background: #ffffff;
+      color: #312e81;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+    }
+
+    .kpi-share-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.85rem;
+      height: 1.85rem;
+      border-radius: 0.65rem;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      transition: all 0.16s ease;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .kpi-share-icon-btn:hover {
+      background: rgba(255, 255, 255, 0.26);
+      transform: translateY(-0.5px);
+    }
+
+    .kpi-share-icon-btn:active {
+      transform: scale(0.94);
+    }
+    body.role-lite .vh-only { display: none !important; }
+  body.role-lite #multiSelectedShareBar .grid { grid-template-columns: minmax(0, 1fr) !important; }
+  body.role-lite #searchDetailTwoCols .grid.grid-cols-2 { grid-template-columns: minmax(0, 1fr) !important; }
+  body.role-lite #panelSearch > .grid.grid-cols-2 { grid-template-columns: minmax(0, 1fr) !important; }
+  .kv2-card { position: relative; background: #fff; border: 1px solid #e2e8f0; border-radius: 1rem; box-shadow: 0 8px 22px -14px rgba(15,23,42,.28); overflow: hidden; min-width: 0; }
+  .kv2-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--kv2-accent, #94a3b8); }
+  .kv2-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .55rem .75rem .5rem 1rem; background: linear-gradient(180deg, #f8fafc, #fff); border-bottom: 1px solid #eef2f7; }
+  .kv2-ring { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; background: conic-gradient(var(--kv2-c) calc(var(--kv2-p) * 1%), #e2e8f0 0); }
+  .kv2-ring > span { width: 30px; height: 30px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 9.5px; font-weight: 800; color: #0f172a; font-variant-numeric: tabular-nums; }
+  .kv2-rows { padding: .15rem .75rem .35rem 1rem; }
+  .kv2-row { display: grid; grid-template-columns: 34px 62px minmax(0, 1fr) 40px 40px; align-items: center; gap: .4rem; padding: .3rem 0; }
+  .kv2-row + .kv2-row { border-top: 1px dashed #e2e8f0; }
+  .kv2-tag { font-size: 10px; font-weight: 800; text-align: center; padding: .15rem 0; border-radius: .4rem; background: #f1f5f9; color: #475569; }
+  .kv2-dark .kv2-head { background: linear-gradient(90deg, #0f172a, #1e1b4b); border-bottom: 0; }
+  .kv2-dark::before { background: #6366f1; }
+  .kv3-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 1rem; box-shadow: 0 8px 22px -14px rgba(15,23,42,.28); overflow: hidden; min-width: 0; }
+  .kv3-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .55rem .8rem; background: #f8fafc; border-bottom: 1px solid #eef2f7; }
+  .kv3-dark .kv3-head { background: linear-gradient(90deg, #0f172a, #1e1b4b); border-bottom: 0; }
+  .kv3-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .2rem; padding: .65rem .5rem .6rem; }
+  .kv3-col { display: flex; flex-direction: column; align-items: center; gap: .2rem; min-width: 0; text-align: center; font-variant-numeric: tabular-nums; }
+  .kv3-track { position: relative; width: 14px; height: 40px; border-radius: 7px; background: #e2e8f0; overflow: hidden; }
+  .kv3-fill { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 7px; }
+  .kv3-tag { font-size: 10px; font-weight: 800; color: #475569; background: #f1f5f9; border-radius: .4rem; padding: .1rem .45rem; margin-top: .1rem; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen pb-24 antialiased selection:bg-blue-600 selection:text-white">
+  <div id="loginGate" style="position:fixed;inset:0;z-index:99999;background:linear-gradient(145deg,#0f172a 0%,#1e293b 55%,#0f172a 100%);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;">
+    <div style="width:100%;max-width:350px;background:#ffffff;border:1px solid #e2e8f0;border-radius:20px;padding:30px 26px;box-shadow:0 24px 55px rgba(2,6,23,.45);text-align:center;">
+      <div style="display:inline-flex;align-items:center;justify-content:center;padding:6px 14px;border-radius:10px;background:#0f172a;color:#ffffff;font-size:12px;font-weight:900;letter-spacing:2px;margin-bottom:14px;">SAMSUNG</div>
+      <div style="font-size:19px;font-weight:800;color:#0f172a;letter-spacing:-0.01em;">Hệ Thống Tra Cứu Nội Bộ</div>
+      <div style="font-size:13px;color:#64748b;margin:6px 0 20px;font-weight:500;">Vui lòng nhập mật khẩu truy cập</div>
+      <input id="loginPass" type="password" autocomplete="off" placeholder="Nhập mật khẩu..." style="width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#0f172a;border-radius:12px;font-size:15px;outline:none;">
+      <div id="loginMsg" style="min-height:18px;margin:8px 2px 10px;font-size:12.5px;color:#dc2626;font-weight:500;"></div>
+      <button id="loginBtn" type="button" style="width:100%;padding:12px;border:0;border-radius:12px;background:linear-gradient(135deg,#1d4ed8 0%,#1e40af 100%);color:#ffffff;font-size:14.5px;font-weight:700;cursor:pointer;box-shadow:0 8px 18px rgba(29,78,216,.28);">Đăng Nhập</button>
+    </div>
+  </div>
+  <header class="sticky top-0 z-30 bg-slate-900 text-white border-b border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 sm:py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-5">
+        <div class="flex items-center justify-between lg:justify-start gap-3 shrink-0">
+          <div class="flex items-center gap-2.5 sm:gap-3.5">
+            <div class="h-10 sm:h-11 px-3.5 sm:px-4 rounded-xl bg-blue-600/20 border border-blue-400/30 flex items-center justify-center shadow-xs shrink-0 overflow-hidden">
+              <svg viewBox="0 0 220 34" class="h-4 sm:h-[18px] w-auto block" fill="#ffffff" aria-label="SAMSUNG" role="img">
+                <text x="110" y="25" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="25" letter-spacing="2.2" textLength="204" lengthAdjust="spacingAndGlyphs">SAMSUNG</text>
+              </svg>
+            </div>
+            <div class="leading-tight min-w-0">
+              <div class="flex items-center gap-1.5">
+                <h1 id="headerTitle" class="text-lg sm:text-xl md:text-2xl font-extrabold tracking-tight text-white truncate">Samsung</h1>
+              </div>
+              <p id="headerLastUpdated" class="text-xs font-medium text-slate-400 mt-0.5 truncate">Cập nhật lần cuối: —</p>
+            </div>
+          </div>
+        </div>
+
+        <form id="searchForm" class="flex-1 relative">
+          <div class="relative flex items-center">
+            <span class="absolute left-3.5 text-slate-400 pointer-events-none">
+              <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input
+              id="searchInput"
+              type="text"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              placeholder="Gõ một phần mã Model (VD: RT22, WA80, RF59)..."
+              class="w-full h-11 sm:h-12 pl-10 sm:pl-11 pr-20 sm:pr-24 rounded-xl bg-white text-slate-900 placeholder:text-slate-400 text-sm sm:text-base font-medium border border-slate-700/60 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 outline-none transition shadow-xs"
+            />
+            <div class="absolute right-2 flex items-center gap-1">
+              <button
+                id="clearBtnDesktop"
+                type="button"
+                title="Xóa từ khóa"
+                class="hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer"
+              >
+                Xóa
+              </button>
+              <button
+                type="submit"
+                class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs sm:text-sm font-semibold shadow-xs transition cursor-pointer"
+              >
+                Tìm
+              </button>
+            </div>
+          </div>
+
+          <div
+            id="searchDropdown"
+            class="hidden absolute left-0 right-0 mt-1.5 bg-white rounded-xl border border-slate-200 shadow-xl shadow-slate-900/15 overflow-hidden z-40 divide-y divide-slate-100 max-h-80 overflow-y-auto"
+          ></div>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-3 sm:px-6 pt-3 sm:pt-4 space-y-4">
+    <div id="toastBox" class="hidden animate-fade-up">
+      <div id="toastContent" class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-medium border flex items-center justify-between gap-3 shadow-xs">
+        <span id="toastText"></span>
+        <button id="toastClose" type="button" class="text-xs font-bold opacity-70 hover:opacity-100 px-1.5 py-0.5 cursor-pointer">✕</button>
+      </div>
+    </div>
+
+    <!-- TAB 1: GIÁ (TRA CỨU) -->
+    <section id="panelSearch" class="space-y-4 animate-fade-up">
+      <div class="grid grid-cols-1 gap-2.5">
+        <div class="glass-card rounded-2xl px-3.5 py-2.5">
+          <div class="flex items-center justify-between">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-blue-600">Có giá SN</p>
+            <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+          </div>
+          <p id="statSn" class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5 leading-tight tabular-nums">0</p>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-3">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="filterGroup">
+          <button type="button" data-filter="all" class="filter-chip px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white shadow-xs cursor-pointer shrink-0">Tất cả</button>
+          <button type="button" data-filter="Tủ lạnh" class="filter-chip px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200/80 cursor-pointer transition shrink-0">Tủ lạnh</button>
+          <button type="button" data-filter="Máy giặt" class="filter-chip px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200/80 cursor-pointer transition shrink-0">Máy giặt</button>
+          <button type="button" data-filter="Máy sấy" class="filter-chip px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200/80 cursor-pointer transition shrink-0">Máy sấy</button>
+          <button type="button" data-filter="Máy giặt sấy" class="filter-chip px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200/80 cursor-pointer transition shrink-0">Máy giặt sấy</button>
+          <button type="button" data-filter="Tủ chăm sóc quần áo" class="filter-chip px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200/80 cursor-pointer transition shrink-0">Tủ chăm sóc quần áo</button>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <div class="w-full overflow-x-auto">
+          <table class="w-full table-fixed text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50/95 border-b border-slate-200/80 text-[10px] sm:text-[11px] uppercase tracking-tight sm:tracking-wider text-slate-500">
+                <th class="w-[38%] sm:w-[38%] py-2.5 sm:py-3 pl-2.5 sm:pl-4 pr-1 sm:pr-2 font-bold text-slate-800 border-r border-slate-200/80">Model</th>
+                <th class="w-[22%] sm:w-[22%] py-2.5 sm:py-3 px-1 sm:px-1.5 font-bold text-blue-700 text-right border-r border-slate-200/80">Giá SN</th>
+                <th class="w-[20%] sm:w-[20%] py-2.5 sm:py-3 px-1 sm:px-1.5 font-bold text-indigo-700 text-right border-r border-slate-200/80">ST</th>
+                <th class="w-[20%] sm:w-[20%] py-2.5 sm:py-3 pl-1 sm:pl-1.5 pr-2.5 sm:pr-4 font-bold text-teal-700 text-right">SO</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody" class="divide-y divide-slate-200/70 text-[11px] sm:text-xs tabular-nums"></tbody>
+          </table>
+        </div>
+
+        <div id="emptyBox" class="hidden py-12 px-4 text-center">
+          <p class="font-semibold text-slate-600 text-sm">Không tìm thấy Model phù hợp</p>
+          <p class="text-xs text-slate-400 mt-1">Thử gõ từ khóa ngắn hơn (VD: RT, WA, RF) hoặc chọn lại bộ lọc.</p>
+          <button id="showAllBtn" type="button" class="mt-4 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition cursor-pointer">
+            Hiển thị tất cả Model
+          </button>
+        </div>
+      </div>
+
+      <div id="multiSelectedShareBar" class="hidden flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 glass-card rounded-2xl p-3.5 border border-blue-200 bg-blue-50/70">
+        <div class="text-xs text-slate-700">
+          Đang hiển thị <strong id="selectedShareCount" class="text-blue-700">0</strong> sản phẩm. Chia sẻ nhanh toàn bộ danh sách:
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="shareAllSelectedSnBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-bold shadow-xs transition cursor-pointer"
+          >
+            Chia sẻ tất cả SN
+          </button>
+        </div>
+      </div>
+
+      <div id="searchDetailTwoCols" style="display: none;" class="glass-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">Chi tiết tính giá NPP</h2>
+            <p id="detailModelSubtitle" class="text-xs text-slate-500 mt-0.5">Chọn hoặc tìm Model để xem chi tiết SN</p>
+          </div>
+          <span id="detailActiveModelBadge" class="model-code px-3 py-1 rounded-xl bg-slate-900 text-white text-xs font-bold">—</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2.5 sm:gap-4">
+          <div class="rounded-2xl border border-blue-200/80 bg-gradient-to-b from-blue-50/70 to-white p-3 sm:p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-1.5">
+                <span id="detailSnTitle" class="model-code text-xs sm:text-sm font-extrabold text-blue-900 truncate">SN</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-700 shrink-0">NPP SN</span>
+              </div>
+              <div class="space-y-1.5 text-xs sm:text-sm tabular-nums">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-slate-600">Giá SN:</span>
+                  <span id="detailSnPrice" class="font-bold text-blue-700">—</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-slate-600">ST:</span>
+                  <span id="detailSnBuyBonus" class="font-semibold text-indigo-700">—</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-slate-600">SO:</span>
+                  <span id="detailSnSellBonus" class="font-semibold text-teal-700">—</span>
+                </div>
+                <div class="pt-1.5 border-t border-blue-100 flex items-center justify-between gap-2">
+                  <span class="font-bold text-slate-800">Giá cuối:</span>
+                  <span id="detailSnFinalPrice" class="text-sm sm:text-base font-extrabold text-slate-900">—</span>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 pt-1">
+              <button
+                id="copySnBtn"
+                type="button"
+                class="w-full py-2 px-2 rounded-xl bg-blue-50 hover:bg-blue-100 active:scale-95 text-blue-800 text-xs font-bold border border-blue-200 transition cursor-pointer"
+              >
+                Copy SN
+              </button>
+              <button
+                id="shareSnBtn"
+                type="button"
+                class="w-full py-2 px-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-bold shadow-xs transition cursor-pointer"
+              >
+                Chia sẻ SN
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="productImagePreviewBox" style="display: none;" class="glass-card rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+          <div class="w-full sm:w-44 h-36 rounded-2xl bg-slate-100 border border-slate-200/80 flex items-center justify-center overflow-hidden shrink-0">
+            <img
+              id="detailProductImage"
+              src="data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27320%27 height=%27240%27%3E%3Crect width=%27320%27 height=%27240%27 fill=%27%23f1f5f9%27/%3E%3Ctext x=%27160%27 y=%27125%27 font-family=%27sans-serif%27 font-size=%2722%27 fill=%27%23334155%27 text-anchor=%27middle%27%3ESamsung%3C/text%3E%3C/svg%3E"
+              alt="Hình ảnh sản phẩm Samsung"
+              class="w-full h-full object-contain p-2"
+            />
+          </div>
+          <div class="flex-1 min-w-0 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="detailProductCategory" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700">Phân loại</span>
+              <div class="flex items-center gap-2">
+                <label
+                  for="uploadProductImageInput"
+                  class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-semibold shadow-xs cursor-pointer transition"
+                >
+                  Tải ảnh lên
+                </label>
+                <button
+                  id="removeProductImageBtn"
+                  type="button"
+                  class="hidden px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition cursor-pointer"
+                >
+                  Xóa ảnh
+                </button>
+                <input id="uploadProductImageInput" type="file" accept="image/*" class="hidden" />
+              </div>
+            </div>
+            <h3 id="detailProductImageTitle" class="model-code text-sm sm:text-base font-bold text-slate-900 truncate">—</h3>
+            <p id="detailProductImageDesc" class="text-xs text-slate-500">Bấm "Tải ảnh lên" để gán ảnh sản phẩm từ thiết bị cho Model đang chọn.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ĐẠI LÝ -->
+    <section id="panelDealers" class="hidden space-y-4 animate-fade-up">
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="glass-card rounded-2xl px-3.5 py-2.5">
+          <div class="flex items-center justify-between">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-indigo-600">Tổng đại lý (Sheet Sub)</p>
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+          </div>
+          <p id="dealerStatTotal" class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5 leading-tight tabular-nums">0</p>
+        </div>
+        <div class="glass-card rounded-2xl px-3.5 py-2.5">
+          <div class="flex items-center justify-between">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-emerald-600">Đang hiển thị</p>
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          </div>
+          <p id="dealerStatFiltered" class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5 leading-tight tabular-nums">0</p>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <div class="w-full overflow-x-auto">
+          <table class="w-full table-fixed text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200/80 text-[10px] sm:text-[11px] uppercase tracking-tight sm:tracking-wider">
+                <th class="dealer-th-mcs w-[28%] sm:w-[25%] py-2.5 sm:py-3 pl-2.5 sm:pl-4 pr-1.5 sm:pr-2.5 font-bold">MCS Code</th>
+                <th class="dealer-th-channel w-[40%] sm:w-[43%] py-2.5 sm:py-3 px-1.5 sm:px-2.5 font-bold">Channel Name</th>
+                <th class="dealer-th-rep w-[32%] sm:w-[32%] py-2.5 sm:py-3 pl-1.5 sm:pl-2.5 pr-2.5 sm:pr-4 font-bold">Sales Rep</th>
+              </tr>
+            </thead>
+            <tbody id="dealerTableBody" class="divide-y divide-slate-200/70 text-[11px] sm:text-xs"></tbody>
+          </table>
+        </div>
+
+        <div id="dealerEmptyBox" class="hidden py-10 px-4 text-center">
+          <p id="dealerEmptyText" class="font-semibold text-slate-600 text-sm">Không tìm thấy đại lý phù hợp</p>
+          <p class="text-xs text-slate-400 mt-1">Thử thay đổi từ khóa tìm kiếm trên thanh tìm kiếm.</p>
+        </div>
+
+        <div id="dealerPaginationBar" class="hidden px-3.5 py-2.5 bg-slate-50/90 border-t border-slate-200/80 flex items-center justify-between gap-2 text-xs">
+          <span id="dealerPageIndicator" class="font-semibold text-slate-600 tabular-nums">Trang 1 / 1</span>
+          <div class="flex items-center gap-2">
+            <button id="dealerPrevPageBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 disabled:opacity-45 disabled:pointer-events-none text-slate-700 font-semibold border border-slate-200 shadow-2xs transition cursor-pointer">
+              Trước
+            </button>
+            <button id="dealerNextPageBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 disabled:opacity-45 disabled:pointer-events-none text-slate-700 font-semibold border border-slate-200 shadow-2xs transition cursor-pointer">
+              Sau
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="dealerDetailCard" class="hidden glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">Chi tiết đại lý</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+            <span class="text-[11px] font-semibold text-slate-500 block">MCS Code</span>
+            <span id="dealerDetailMcsCode" class="model-code font-bold text-slate-900">—</span>
+          </div>
+          <div class="p-3 rounded-xl bg-indigo-50/60 border border-indigo-200/70">
+            <span class="text-[11px] font-semibold text-indigo-700 block">Channel Name</span>
+            <span id="dealerDetailChannelName" class="font-bold text-slate-900">—</span>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200/70">
+            <span class="text-[11px] font-semibold text-emerald-700 block">MCS Province (City)</span>
+            <span id="dealerDetailProvince" class="font-semibold text-emerald-950">—</span>
+          </div>
+          <div class="p-3 rounded-xl bg-blue-50/60 border border-blue-200/70">
+            <span class="text-[11px] font-semibold text-blue-700 block">Sales Rep</span>
+            <span id="dealerDetailSalesRep" class="font-semibold text-blue-900">—</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ST -->
+    <section id="panelSt" class="hidden space-y-3.5 animate-fade-up">
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="glass-card rounded-2xl px-3.5 py-2.5">
+          <div class="flex items-center justify-between">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-amber-700">Tổng SELLTHRU_QTY</p>
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+          </div>
+          <p id="stStatTotalQty" class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5 leading-tight tabular-nums">0</p>
+        </div>
+        <div class="glass-card rounded-2xl px-3.5 py-2.5">
+          <div class="flex items-center justify-between">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-orange-600">Số đại lý (To Site Name)</p>
+            <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
+          </div>
+          <p id="stStatDealerCount" class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5 leading-tight tabular-nums">0</p>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-3">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="stRepFilterGroup">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1 shrink-0">Sales Rep:</span>
+          <button type="button" data-st-rep="all" class="st-rep-chip px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white shadow-xs cursor-pointer shrink-0">Tất cả</button>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <div class="w-full overflow-x-auto">
+          <table class="w-full table-fixed text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50/95 border-b border-slate-200/90 text-[10px] sm:text-[11px] uppercase tracking-tight sm:tracking-wider text-slate-500">
+                <th class="w-[46%] sm:w-[44%] py-3 pl-2.5 sm:pl-4 pr-1.5 sm:pr-2.5 font-bold text-slate-800 border-r border-slate-200/80">Đại lý (To Site Name)</th>
+                <th class="w-[54%] sm:w-[56%] py-3 pl-1.5 sm:pl-2.5 pr-2.5 sm:pr-4 font-bold text-amber-800">Model Code &amp; SELLTHRU_QTY</th>
+              </tr>
+            </thead>
+            <tbody id="stTableBody" class="text-[11px] sm:text-xs tabular-nums"></tbody>
+          </table>
+        </div>
+        <div id="stEmptyBox" class="hidden py-10 px-4 text-center">
+          <p class="font-semibold text-slate-600 text-sm">Không có dữ liệu ST phù hợp</p>
+          <p class="text-xs text-slate-400 mt-1">Kiểm tra bộ lọc Sales Rep hoặc từ khóa tìm kiếm.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SO -->
+    <section id="panelSo" class="hidden space-y-3.5 animate-fade-up">
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="glass-card rounded-2xl px-3.5 py-2.5">
+          <div class="flex items-center justify-between">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-blue-700">Tổng SELLOUT_QTY</p>
+            <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+          </div>
+          <p id="soStatTotalQty" class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5 leading-tight tabular-nums">0</p>
+        </div>
+        <div class="glass-card rounded-2xl px-3.5 py-2.5">
+          <div class="flex items-center justify-between">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-indigo-600">Số đại lý (Site Name)</p>
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+          </div>
+          <p id="soStatDealerCount" class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5 leading-tight tabular-nums">0</p>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-3">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="soRepFilterGroup">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1 shrink-0">Sales Rep:</span>
+          <button type="button" data-so-rep="all" class="so-rep-chip px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white shadow-xs cursor-pointer shrink-0">Tất cả</button>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <div class="w-full overflow-x-auto">
+          <table class="w-full table-fixed text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50/95 border-b border-slate-200/90 text-[10px] sm:text-[11px] uppercase tracking-tight sm:tracking-wider text-slate-500">
+                <th class="w-[46%] sm:w-[44%] py-3 pl-2.5 sm:pl-4 pr-1.5 sm:pr-2.5 font-bold text-slate-800 border-r border-slate-200/80">Đại lý (Site Name)</th>
+                <th class="w-[54%] sm:w-[56%] py-3 pl-1.5 sm:pl-2.5 pr-2.5 sm:pr-4 font-bold text-blue-800">Model Code &amp; SELLOUT_QTY</th>
+              </tr>
+            </thead>
+            <tbody id="soTableBody" class="text-[11px] sm:text-xs tabular-nums"></tbody>
+          </table>
+        </div>
+        <div id="soEmptyBox" class="hidden py-10 px-4 text-center">
+          <p class="font-semibold text-slate-600 text-sm">Không có dữ liệu SO phù hợp</p>
+          <p class="text-xs text-slate-400 mt-1">Kiểm tra bộ lọc Sales Rep hoặc từ khóa tìm kiếm.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav aria-label="Điều hướng chính" class="fixed bottom-3 inset-x-0 z-40 px-3 pointer-events-none">
+    <div class="bottom-nav-dock pointer-events-auto max-w-[360px] mx-auto p-1 rounded-2xl grid grid-cols-4 gap-1">
+      <button id="bottomTabSearch" type="button" class="nav-pill-btn nav-pill-active-search cursor-pointer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+        <span>Giá</span>
+      </button>
+      <button id="bottomTabDealers" type="button" class="nav-pill-btn nav-pill-idle cursor-pointer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+        </svg>
+        <span>Đại lý</span>
+      </button>
+      <button id="bottomTabSt" type="button" class="nav-pill-btn nav-pill-idle cursor-pointer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 3v18h18"></path>
+          <path d="m19 9-5 5-4-4-3 3"></path>
+        </svg>
+        <span>ST</span>
+      </button>
+      <button id="bottomTabSo" type="button" class="nav-pill-btn nav-pill-idle cursor-pointer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+          <path d="M3 6h18"></path>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span>SO</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+(function () {
+  var ALLOWED_PASS = 'scc';
+  var ROLE_TABS = { full: ['search','dealers','st','so'] };
+  var MAX_TRIES = 5, LOCK_MS = 30 * 60 * 1000, KEY = 'hn_auth_fail_v2';
+
+  try { localStorage.removeItem('hn_auth_fail'); } catch (e) {}
+
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
+  function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+  var mem = { n: 0, until: 0 };
+
+  function blank() {
+    document.body.innerHTML = '';
+    document.body.className = '';
+    document.body.style.cssText = 'background:#fff;margin:0;';
+    window.__locked = true;
+  }
+  function locked() {
+    var st = load(), n = Math.max(st.n || 0, mem.n), u = Math.max(st.until || 0, mem.until);
+    return n >= MAX_TRIES && Date.now() < u;
+  }
+
+  window.__allowedTabs = [];
+  window.__applyRole = function (role) {
+    var allowed = ROLE_TABS[role];
+    window.__allowedTabs = allowed;
+    window.__hideVh = true;
+    window.__hidePhuc = true;
+    document.body.classList.add('role-lite');
+    var map = { search: 'bottomTabSearch', dealers: 'bottomTabDealers', st: 'bottomTabSt', so: 'bottomTabSo' };
+    var shown = 0;
+    Object.keys(map).forEach(function (t) {
+      var b = document.getElementById(map[t]);
+      if (!b) return;
+      if (allowed.indexOf(t) === -1) b.style.display = 'none'; else { b.style.display = ''; shown++; }
+    });
+    var dock = document.querySelector('.bottom-nav-dock');
+    if (dock) dock.style.gridTemplateColumns = 'repeat(' + shown + ', minmax(0, 1fr))';
+  };
+
+  if (locked()) { blank(); return; }
+
+  var gate = document.getElementById('loginGate');
+  var input = document.getElementById('loginPass');
+  var msg = document.getElementById('loginMsg');
+  var btn = document.getElementById('loginBtn');
+
+  function attempt() {
+    if (locked()) { blank(); return; }
+    var raw = String(input.value || '').trim().toLowerCase();
+    if (raw === ALLOWED_PASS) {
+      save({ n: 0, until: 0 }); mem = { n: 0, until: 0 };
+      window.__applyRole('full');
+      gate.style.display = 'none';
+      input.value = '';
+      return;
+    }
+    var st = load();
+    var n = Math.max(st.n || 0, mem.n) + 1;
+    var until = Date.now() + LOCK_MS;
+    mem = { n: n, until: until }; save(mem);
+    if (n >= MAX_TRIES) { blank(); return; }
+    msg.textContent = 'Sai mật khẩu. Còn ' + (MAX_TRIES - n) + ' lần thử.';
+    input.value = ''; input.focus();
+  }
+  btn.addEventListener('click', attempt);
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') attempt(); });
+  setTimeout(function () { try { input.focus(); } catch (e) {} }, 50);
+})();
+</script>
+<script>
+    (() => {
+      const STORAGE_KEY = 'GIA_NPP_SUB_DATA_V1';
+      const DEALERS_STORAGE_KEY = 'GIA_NPP_SUB_DEALERS_V1';
+      const ST_STORAGE_KEY = 'GIA_NPP_SUB_ST_V1';
+      const SO_STORAGE_KEY = 'GIA_NPP_SUB_SO_V1';
+      const SYNC_CONFIG_KEY = 'GIA_NPP_SUB_SYNC_CFG_V1';
+      const DEFAULT_SPREADSHEET_PUB_BASE = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRE0HkWarDVlAz8Ymns1XQYf3HqUM4YadXET7oDBMWPZ78YOcFFmn77M71KdgkoLukQ6__bOxhWLgr7/pub';
+      const DEFAULT_CSV_URL = `${DEFAULT_SPREADSHEET_PUB_BASE}?gid=0&single=true&output=csv`;
+      const DEFAULT_SUB_CSV_URL = `${DEFAULT_SPREADSHEET_PUB_BASE}?gid=1657918081&single=true&output=csv`;
+      const DEFAULT_ST_CSV_URL = `${DEFAULT_SPREADSHEET_PUB_BASE}?gid=157860125&single=true&output=csv`;
+      const DEFAULT_SO_CSV_URL = `${DEFAULT_SPREADSHEET_PUB_BASE}?gid=1289595928&single=true&output=csv`;
+      const DEALERS_PER_PAGE = 20;
+
+      const ALLOWED_SO_SALES_REPS = [
+        'Nguyen Tu',
+        'Huynh Phi Long',
+        'Pham Tran Quoc Bao',
+        'Tran Tuan Dat'
+      ];
+
+      const EXCLUDED_SITE_GROUPS = [
+        'Công Ty TNHH Thế Giới Di Động',
+        'STDM Chợ Lớn Group',
+        'Media Mart Group',
+        'Nguyễn Kim'
+      ];
+
+      const DEFAULT_ST_ROWS = [
+        { toSiteName: 'Điện Máy Xanh Đồng Hới', modelCode: 'RT22FGRADB8/SV', sellthruQty: 4, salesRep: '' },
+        { toSiteName: 'Điện Máy Xanh Đồng Hới', modelCode: 'WA85F10B9BSV', sellthruQty: 3, salesRep: '' },
+        { toSiteName: 'Siêu Thị HC Đông Hà', modelCode: 'RT25M4032DX/SV', sellthruQty: 2, salesRep: '' },
+        { toSiteName: 'MediaMart Huế', modelCode: 'RF59CB66F88W/SV', sellthruQty: 5, salesRep: '' }
+      ];
+
+      const DEFAULT_SO_ROWS = [
+        { siteName: 'Điện Máy Bách Khoa', modelCode: 'RT31CG5424S9SV', selloutQty: 1, salesRep: 'Nguyen Thanh Phuc', siteGroup: 'Independent' },
+        { siteName: 'Trường Hùng 3', modelCode: 'WA40F12E4CSV', selloutQty: 2, salesRep: 'Nguyen Tu', siteGroup: 'Independent' }
+      ];
+
+      const CATEGORY_ORDER = [
+        'Tủ lạnh',
+        'Máy giặt',
+        'Máy sấy',
+        'Máy giặt sấy',
+        'Tủ chăm sóc quần áo'
+      ];
+
+      let memoryStore = null;
+      let memoryDealersStore = null;
+      let memoryStStore = null;
+      let memorySoStore = null;
+      let autoSyncTimerId = null;
+      const uploadedImageMemory = {};
+
+      const MODEL_CATEGORY_MAP = {
+        'WA80F21B9BSV': 'Máy giặt',
+        'WA85F10B9BSV': 'Máy giặt',
+        'WA95F12B9BSV': 'Máy giặt',
+        'WA105F14B9BSV': 'Máy giặt',
+        'RT22FGRADB8/SV': 'Tủ lạnh',
+        'RT25M4032DX/SV': 'Tủ lạnh',
+        'RT29K5532DX/SV': 'Tủ lạnh',
+        'RF59CB66F88W/SV': 'Tủ lạnh',
+        'RS62R5001M9/SV': 'Tủ lạnh',
+        'DV90T7240BH/SV': 'Máy sấy',
+        'WD11T734DBX/SV': 'Máy giặt sấy',
+        'DF60A8500CG/SV': 'Tủ chăm sóc quần áo'
+      };
+
+      const DEFAULT_ITEMS = [
+        { model: 'RT22FGRADB8/SV', sn: 6780, vh: 6710, st: 150, so: 100 },
+        { model: 'RT25M4032DX/SV', sn: 7890, vh: 7800, st: 200, so: 100 },
+        { model: 'RT29K5532DX/SV', sn: 9120, vh: 9020, st: 250, so: 150 },
+        { model: 'RS62R5001M9/SV', sn: 18450, vh: 18250, st: 400, so: 200 },
+        { model: 'RF59CB66F88W/SV', sn: 26800, vh: 26500, st: 500, so: 300 },
+        { model: 'WA80F21B9BSV', sn: 5450, vh: 5380, st: 150, so: 100 },
+        { model: 'WA85F10B9BSV', sn: 5890, vh: 5820, st: 150, so: 100 },
+        { model: 'WA95F12B9BSV', sn: 6420, vh: 6350, st: 200, so: 100 },
+        { model: 'WA105F14B9BSV', sn: 7150, vh: 7080, st: 200, so: 150 },
+        { model: 'DV90T7240BH/SV', sn: 12300, vh: 12180, st: 250, so: 150 },
+        { model: 'WD11T734DBX/SV', sn: 14650, vh: 14500, st: 300, so: 200 },
+        { model: 'DF60A8500CG/SV', sn: 31900, vh: 31600, st: 600, so: 400 }
+      ];
+
+      const DEFAULT_DEALERS = [
+        { key: 'MCS101_0', mcsCode: 'MCS101', channelName: 'Điện Máy Xanh Đồng Hới', province: 'Quảng Bình', salesRep: 'Nguyen Thanh Phuc' },
+        { key: 'MCS102_1', mcsCode: 'MCS102', channelName: 'Siêu Thị HC Đông Hà', province: 'Quảng Trị', salesRep: 'Nguyen Tu' },
+        { key: 'MCS103_2', mcsCode: 'MCS103', channelName: 'MediaMart Huế', province: 'Thừa Thiên Huế', salesRep: 'Huynh Phi Long' },
+        { key: 'MCS104_3', mcsCode: 'MCS104', channelName: 'Nguyễn Kim Đà Nẵng', province: 'Đà Nẵng', salesRep: 'Pham Tran Quoc Bao' },
+        { key: 'MCS105_4', mcsCode: 'MCS105', channelName: 'Điện Máy Chợ Lớn Quảng Ngãi', province: 'Quảng Ngãi', salesRep: 'Tran Tuan Dat' },
+        { key: 'MCS106_5', mcsCode: 'MCS106', channelName: 'Viettel Store Ba Đồn', province: 'Quảng Bình', salesRep: 'Nguyen Thanh Phuc' },
+        { key: 'MCS107_6', mcsCode: 'MCS107', channelName: 'FPT Shop Khe Sanh', province: 'Quảng Trị', salesRep: 'Nguyen Tu' },
+        { key: 'MCS108_7', mcsCode: 'MCS108', channelName: 'Điện Máy Thanh Bình', province: 'Đà Nẵng', salesRep: 'Tran Tuan Dat' }
+      ];
+
+      function normModel(m) {
+        return String(m || '').trim().toUpperCase();
+      }
+
+      function normalizePersonKey(name) {
+        return String(name || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/đ/gi, 'd')
+          .toLowerCase()
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function getModelCategory(model) {
+        const key = normModel(model);
+        if (MODEL_CATEGORY_MAP[key]) return MODEL_CATEGORY_MAP[key];
+        if (key.startsWith('RF') || key.startsWith('RS') || key.startsWith('RB') || key.startsWith('RT')) return 'Tủ lạnh';
+        if (key.startsWith('DF')) return 'Tủ chăm sóc quần áo';
+        if (key.startsWith('DV')) return 'Máy sấy';
+        if (key.startsWith('WD')) return 'Máy giặt sấy';
+        return 'Máy giặt';
+      }
+
+      function parseNum(v) {
+        if (v === null || v === undefined) return null;
+        if (typeof v === 'number') return Number.isFinite(v) ? v : null;
+        let s = String(v).trim();
+        if (!s) return null;
+        s = s.replace(/\s+/g, '');
+        if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) {
+          s = s.replace(/\./g, '');
+        } else if (/^-?\d{1,3}(,\d{3})+$/.test(s)) {
+          s = s.replace(/,/g, '');
+        } else {
+          s = s.replace(/,/g, '');
+        }
+        const n = Number(s);
+        return Number.isFinite(n) ? n : null;
+      }
+
+      function parseBonusNum(v) {
+        if (v === null || v === undefined) return null;
+        if (typeof v === 'number') return Number.isFinite(v) ? v : null;
+        let s = String(v).trim();
+        if (!s) return null;
+        s = s.replace(/\s+/g, '');
+
+        const hasDot = s.includes('.');
+        const hasComma = s.includes(',');
+
+        if (hasDot && hasComma) {
+          const lastDot = s.lastIndexOf('.');
+          const lastComma = s.lastIndexOf(',');
+          if (lastComma > lastDot) {
+            s = s.replace(/\./g, '').replace(',', '.');
+          } else {
+            s = s.replace(/,/g, '');
+          }
+        } else if (hasComma) {
+          if (/^-?\d{1,3}(,\d{3})+$/.test(s)) {
+            s = s.replace(/,/g, '');
+          } else {
+            s = s.replace(',', '.');
+          }
+        } else if (hasDot) {
+          if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) {
+            s = s.replace(/\./g, '');
+          }
+        }
+
+        const n = Number(s);
+        return Number.isFinite(n) ? n : null;
+      }
+
+      function pickBuyBonusValue(obj) {
+        if (!obj || typeof obj !== 'object') return undefined;
+        if (obj.stbonus !== undefined) return obj.stbonus;
+        if (obj.STBONUS !== undefined) return obj.STBONUS;
+        if (obj['stbonus'] !== undefined) return obj['stbonus'];
+        if (obj.st !== undefined) return obj.st;
+        if (obj.ST !== undefined) return obj.ST;
+        if (obj.buyBonus !== undefined) return obj.buyBonus;
+        if (obj.BuyBonus !== undefined) return obj.BuyBonus;
+        return obj['Thưởng mua vào'];
+      }
+
+      function pickSellBonusValue(obj) {
+        if (!obj || typeof obj !== 'object') return undefined;
+        if (obj.sobonus !== undefined) return obj.sobonus;
+        if (obj.SOBONUS !== undefined) return obj.SOBONUS;
+        if (obj['sobonus'] !== undefined) return obj['sobonus'];
+        if (obj.so !== undefined) return obj.so;
+        if (obj.SO !== undefined) return obj.SO;
+        if (obj.sellBonus !== undefined) return obj.sellBonus;
+        if (obj.SellBonus !== undefined) return obj.SellBonus;
+        return obj['Thưởng bán ra'];
+      }
+
+      function fmtNum(n) {
+        if (n === null || n === undefined || Number.isNaN(n)) return '—';
+        return Math.round(n).toLocaleString('de-DE');
+      }
+
+      function formatPlainNum(n) {
+        if (n === null || n === undefined || Number.isNaN(n)) return '0';
+        return Math.round(n).toLocaleString('de-DE');
+      }
+
+      function fmtBonusNum(n, emptyFallback = '—') {
+        if (n === null || n === undefined || Number.isNaN(n)) return emptyFallback;
+        const cleanStr = Number(n).toFixed(6).replace(/\.?0+$/, '');
+        const parts = cleanStr.split('.');
+        const intFormatted = Number(parts[0]).toLocaleString('de-DE');
+        return parts.length > 1 ? `${intFormatted},${parts[1]}` : intFormatted;
+      }
+
+      function calcFinalPrice(basePrice, buyBonus, sellBonus) {
+        if (basePrice === null || basePrice === undefined || Number.isNaN(basePrice)) return null;
+        const b = Number.isFinite(buyBonus) ? buyBonus : 0;
+        const s = Number.isFinite(sellBonus) ? sellBonus : 0;
+        return basePrice - b - s;
+      }
+
+      function getDefaultData() {
+        return {
+          a1Title: '',
+          a2Updated: '',
+          lastUpdated: { sn: null, vh: null, st: null, so: null, buyBonus: null, sellBonus: null },
+          productImages: {},
+          items: DEFAULT_ITEMS.map((x) => {
+            const stVal = parseBonusNum(pickBuyBonusValue(x));
+            const soVal = parseBonusNum(pickSellBonusValue(x));
+            return {
+              model: normModel(x.model),
+              sn: parseNum(x.sn),
+              vh: window.__hideVh ? null : parseNum(x.vh),
+              st: stVal,
+              so: soVal,
+              buyBonus: stVal,
+              sellBonus: soVal
+            };
+          })
+        };
+      }
+
+      function sanitizeData(raw, fallbackImages = null) {
+        const fallback = getDefaultData();
+        if (!raw || typeof raw !== 'object') return fallback;
+        const items = Array.isArray(raw.items) ? raw.items : fallback.items;
+        const map = new Map();
+        items.forEach((it) => {
+          const m = normModel(it && it.model);
+          if (!m) return;
+          const stVal = parseBonusNum(pickBuyBonusValue(it));
+          const soVal = parseBonusNum(pickSellBonusValue(it));
+          map.set(m, {
+            model: m,
+            sn: parseNum(it.sn),
+            vh: window.__hideVh ? null : parseNum(it.vh),
+            st: stVal,
+            so: soVal,
+            buyBonus: stVal,
+            sellBonus: soVal
+          });
+        });
+        const lu = raw.lastUpdated && typeof raw.lastUpdated === 'object' ? raw.lastUpdated : {};
+        const importedImages = raw.productImages && typeof raw.productImages === 'object' ? raw.productImages : {};
+        const preservedImages = fallbackImages && typeof fallbackImages === 'object' ? fallbackImages : {};
+        const productImages = {};
+        const allImageKeys = new Set([
+          ...Object.keys(preservedImages),
+          ...Object.keys(importedImages)
+        ]);
+        allImageKeys.forEach((key) => {
+          const cleanKey = normModel(key);
+          if (!cleanKey) return;
+          const imgVal = importedImages[key] || preservedImages[key];
+          if (typeof imgVal === 'string' && imgVal.trim()) {
+            productImages[cleanKey] = imgVal;
+          }
+        });
+        const a1Value = typeof raw.a1Title === 'string'
+          ? raw.a1Title.trim()
+          : (raw.month && raw.year ? `${String(raw.month).trim()}/${String(raw.year).trim()}` : '');
+        const a2Value = typeof raw.a2Updated === 'string' ? raw.a2Updated.trim() : '';
+        const stStamp = lu.st || lu.buyBonus || null;
+        const soStamp = lu.so || lu.sellBonus || null;
+        return {
+          a1Title: a1Value,
+          a2Updated: a2Value,
+          lastUpdated: {
+            sn: lu.sn || null,
+            vh: window.__hideVh ? null : (lu.vh || null),
+            st: stStamp,
+            so: soStamp,
+            buyBonus: stStamp,
+            sellBonus: soStamp
+          },
+          productImages,
+          items: Array.from(map.values())
+        };
+      }
+
+      function loadData() {
+        try {
+          const txt = window.localStorage.getItem(STORAGE_KEY);
+          if (txt) {
+            const parsed = sanitizeData(JSON.parse(txt), memoryStore && memoryStore.productImages);
+            memoryStore = parsed;
+            return parsed;
+          }
+        } catch (err) {}
+        if (memoryStore) return sanitizeData(memoryStore, memoryStore.productImages);
+        const fresh = getDefaultData();
+        memoryStore = fresh;
+        return fresh;
+      }
+
+      function saveData(data) {
+        const clean = sanitizeData(data, data && data.productImages);
+        memoryStore = clean;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
+        } catch (err) {}
+      }
+
+      function sanitizeDealers(rawList) {
+        if (!Array.isArray(rawList)) return [];
+        const list = [];
+        rawList.forEach((r, idx) => {
+          if (!r || typeof r !== 'object') return;
+          const mcsCode = String(r.mcsCode || r.MCS_Code || r['MCS Code'] || r.mcs || '').trim();
+          const channelName = String(r.channelName || r.Channel_Name || r['Channel Name'] || r.channel || '').trim();
+          const province = String(r.province || r.MCS_Province || r['MCS Province'] || r['MCS Province (City)'] || '').trim();
+          const salesRep = String(r.salesRep || r.Sales_Rep || r['Sales Rep'] || '').trim();
+          if (!mcsCode && !channelName && !province && !salesRep) return;
+          list.push({
+            key: String(r.key || `${mcsCode || 'row'}_${idx}`),
+            mcsCode,
+            channelName,
+            province,
+            salesRep
+          });
+        });
+        return list;
+      }
+
+      function loadDealersData() {
+        try {
+          const txt = window.localStorage.getItem(DEALERS_STORAGE_KEY);
+          if (txt) {
+            const parsed = sanitizeDealers(JSON.parse(txt));
+            if (parsed.length) {
+              memoryDealersStore = parsed;
+              return parsed;
+            }
+          }
+        } catch (err) {}
+        if (Array.isArray(memoryDealersStore) && memoryDealersStore.length) {
+          return sanitizeDealers(memoryDealersStore);
+        }
+        const fallback = sanitizeDealers(DEFAULT_DEALERS);
+        memoryDealersStore = fallback;
+        return fallback;
+      }
+
+      function saveDealersData(list) {
+        const clean = sanitizeDealers(list);
+        memoryDealersStore = clean;
+        try {
+          window.localStorage.setItem(DEALERS_STORAGE_KEY, JSON.stringify(clean));
+        } catch (err) {}
+      }
+
+      function sanitizeStRows(rawList) {
+        if (!Array.isArray(rawList)) return [];
+        const out = [];
+        rawList.forEach((r) => {
+          if (!r || typeof r !== 'object') return;
+          const toSiteName = String(
+            r.toSiteName || r.To_Site_Name || r['To Site Name'] || r['To Site'] || r.siteName || ''
+          ).trim();
+          const modelCode = normModel(
+            r.modelCode || r.Model_Code || r['Model Code'] || r.model || ''
+          );
+          const rawQty = r.sellthruQty !== undefined
+            ? r.sellthruQty
+            : (r.SELLTHRU_QTY !== undefined ? r.SELLTHRU_QTY : r['SELLTHRU_QTY']);
+          const qtyNum = parseNum(rawQty);
+          const sellthruQty = qtyNum !== null && Number.isFinite(qtyNum) ? qtyNum : 0;
+          const salesRep = String(r.salesRep || r.Sales_Rep || r['Sales Rep'] || '').trim();
+          if (!toSiteName && !modelCode) return;
+          out.push({
+            toSiteName: toSiteName || '—',
+            modelCode: modelCode || '—',
+            sellthruQty,
+            salesRep
+          });
+        });
+        return out;
+      }
+
+      function loadStHeader() {
+        try {
+          const o = JSON.parse(localStorage.getItem('hn_st_header') || '{}');
+          return { month: String(o.month || ''), updated: String(o.updated || ''), soMonth: String(o.soMonth || ''), soUpdated: String(o.soUpdated || '') };
+        } catch (e) { return { month: '', updated: '', soMonth: '', soUpdated: '' }; }
+      }
+      function saveStHeader(h) {
+        try { localStorage.setItem('hn_st_header', JSON.stringify(h)); } catch (e) {}
+      }
+      function formatStMonth(v) {
+        const t = String(v || '').trim();
+        let m = t.match(/^(\d{4})[-\/]?(\d{1,2})$/);
+        if (m) return `${m[2].padStart(2, '0')}/${m[1]}`;
+        m = t.match(/^(\d{1,2})[-\/](\d{4})$/);
+        if (m) return `${m[1].padStart(2, '0')}/${m[2]}`;
+        return t;
+      }
+
+      function formatMonthYearFromDate(v) {
+        const t = String(v || '').trim();
+        const m = t.match(/(\d{1,2})[\/-](\d{4})\s*$/);
+        if (m) return `${m[1].padStart(2, '0')}/${m[2]}`;
+        return formatStMonth(t);
+      }
+
+      function loadStData() {
+        try {
+          const txt = window.localStorage.getItem(ST_STORAGE_KEY);
+          if (txt) {
+            const parsed = sanitizeStRows(JSON.parse(txt));
+            if (parsed.length) {
+              memoryStStore = parsed;
+              return parsed;
+            }
+          }
+        } catch (err) {}
+        if (Array.isArray(memoryStStore) && memoryStStore.length) {
+          return sanitizeStRows(memoryStStore);
+        }
+        const fallback = sanitizeStRows(DEFAULT_ST_ROWS);
+        memoryStStore = fallback;
+        return fallback;
+      }
+
+      function saveStData(rows) {
+        const clean = sanitizeStRows(rows);
+        memoryStStore = clean;
+        try {
+          window.localStorage.setItem(ST_STORAGE_KEY, JSON.stringify(clean));
+        } catch (err) {}
+      }
+
+      function sanitizeSoRows(rawList, dealersList = []) {
+        if (!Array.isArray(rawList)) return [];
+        const out = [];
+        const dealerBySiteKey = new Map();
+        const dealerByMcsKey = new Map();
+
+        (Array.isArray(dealersList) ? dealersList : []).forEach((d) => {
+          const rep = String(d.salesRep || '').trim();
+          if (!rep) return;
+          if (d.channelName) dealerBySiteKey.set(normalizePersonKey(d.channelName), rep);
+          if (d.mcsCode) dealerByMcsKey.set(normModel(d.mcsCode), rep);
+        });
+
+        rawList.forEach((r) => {
+          if (!r || typeof r !== 'object') return;
+          const siteGroup = String(r.siteGroup || r.Site_Group || r['Site Group'] || '').trim();
+          if (EXCLUDED_SITE_GROUPS.some((ex) => ex.toLowerCase() === siteGroup.toLowerCase())) {
+            return;
+          }
+
+          const siteName = String(
+            r.siteName || r.Site_Name || r['Site Name'] || r.site || r.dealerName || r['Dealer Name'] || ''
+          ).trim();
+          const siteId = String(r.siteId || r.Site_ID || r['Site ID'] || '').trim();
+          const modelCode = normModel(
+            r.modelCode || r.Model_Code || r['Model Code'] || r.model || ''
+          );
+          const rawQty = r.selloutQty !== undefined
+            ? r.selloutQty
+            : (r.SELLOUT_QTY !== undefined ? r.SELLOUT_QTY : r['SELLOUT_QTY']);
+          const qtyNum = parseNum(rawQty);
+          const selloutQty = qtyNum !== null && Number.isFinite(qtyNum) ? qtyNum : 0;
+
+          let salesRep = String(r.salesRep || r.Sales_Rep || r['Sales Rep'] || r.SR || r.sr || '').trim();
+          if (!salesRep) {
+            if (siteId && dealerByMcsKey.has(normModel(siteId))) {
+              salesRep = dealerByMcsKey.get(normModel(siteId));
+            } else if (siteName && dealerBySiteKey.has(normalizePersonKey(siteName))) {
+              salesRep = dealerBySiteKey.get(normalizePersonKey(siteName));
+            }
+          }
+
+          const resolvedRepKey = normalizePersonKey(salesRep);
+          const isAllowedSR = ALLOWED_SO_SALES_REPS.some((allowed) => normalizePersonKey(allowed) === resolvedRepKey);
+          if (!isAllowedSR) {
+            return;
+          }
+
+          if (!siteName && !modelCode) return;
+
+          out.push({
+            siteName: siteName || siteId || '—',
+            siteId,
+            modelCode: modelCode || '—',
+            selloutQty,
+            salesRep,
+            siteGroup
+          });
+        });
+        return out;
+      }
+
+      function loadSoData() {
+        try {
+          const txt = window.localStorage.getItem(SO_STORAGE_KEY);
+          if (txt) {
+            const parsed = sanitizeSoRows(JSON.parse(txt), memoryDealersStore || DEFAULT_DEALERS);
+            if (parsed.length) {
+              memorySoStore = parsed;
+              return parsed;
+            }
+          }
+        } catch (err) {}
+        if (Array.isArray(memorySoStore) && memorySoStore.length) {
+          return sanitizeSoRows(memorySoStore, memoryDealersStore || DEFAULT_DEALERS);
+        }
+        const fallback = sanitizeSoRows(DEFAULT_SO_ROWS, memoryDealersStore || DEFAULT_DEALERS);
+        memorySoStore = fallback;
+        return fallback;
+      }
+
+      function saveSoData(rows) {
+        const clean = sanitizeSoRows(rows, (typeof state !== 'undefined' && state.dealers) || memoryDealersStore || DEFAULT_DEALERS);
+        memorySoStore = clean;
+        try {
+          window.localStorage.setItem(SO_STORAGE_KEY, JSON.stringify(clean));
+        } catch (err) {}
+      }
+
+      function getDefaultSyncConfig() {
+        return {
+          url: DEFAULT_CSV_URL,
+          subUrl: DEFAULT_SUB_CSV_URL,
+          stUrl: DEFAULT_ST_CSV_URL,
+          soUrl: DEFAULT_SO_CSV_URL,
+          intervalMinutes: 30,
+          autoOnOpen: true,
+          lastSyncTime: null,
+          lastSyncCount: 0
+        };
+      }
+
+      function deriveCompanionSheetUrl(sourceUrl, targetKind) {
+        const clean = String(sourceUrl || '').trim();
+        if (targetKind === 'st') return DEFAULT_ST_CSV_URL;
+        if (targetKind === 'so') return DEFAULT_SO_CSV_URL;
+        const fallback = targetKind === 'sub' ? DEFAULT_SUB_CSV_URL : DEFAULT_CSV_URL;
+        if (!clean) return fallback;
+
+        const pubMatch = clean.match(/^(https:\/\/docs\.google\.com\/spreadsheets\/d\/e\/[^/?#]+\/pub)/i);
+        if (pubMatch) {
+          const base = pubMatch[1];
+          let gid = '0';
+          if (targetKind === 'sub') gid = '1657918081';
+          else if (targetKind === 'st') gid = '157860125';
+          else if (targetKind === 'so') gid = '1289595928';
+          return `${base}?gid=${gid}&single=true&output=csv`;
+        }
+
+        const docMatch = clean.match(/^(https:\/\/docs\.google\.com\/spreadsheets\/d\/[a-zA-Z0-9-_]+)/i);
+        if (docMatch) {
+          const base = docMatch[1];
+          let gid = '0';
+          if (targetKind === 'sub') gid = '1657918081';
+          else if (targetKind === 'st') gid = '157860125';
+          else if (targetKind === 'so') gid = '1289595928';
+          return `${base}/export?format=csv&gid=${gid}`;
+        }
+
+        return clean;
+      }
+
+      function normalizeRemoteUrl(rawUrl) {
+        const clean = String(rawUrl || '').trim();
+        if (!clean) return '';
+        const sheetDocMatch = clean.match(/^https:\/\/docs\.google\.com\/spreadsheets\/d\/([a-zA-Z0-9-_]+)(?:\/(?:edit|view|pubhtml|pub|export)[^?#]*)?(?:[?#](.*))?$/i);
+        if (sheetDocMatch) {
+          const sheetId = sheetDocMatch[1];
+          const rest = sheetDocMatch[2] || '';
+          const gidMatch = (clean.match(/[?&#]gid=(\d+)/i) || []);
+          const gidParam = gidMatch[1] ? `&gid=${encodeURIComponent(gidMatch[1])}` : '';
+          if (/output=csv/i.test(rest) || /format=csv/i.test(rest)) {
+            return clean;
+          }
+          return `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv${gidParam}`;
+        }
+        if (/docs\.google\.com\/spreadsheets\/d\/e\/[^/]+\/pub/i.test(clean) && !/output=csv/i.test(clean)) {
+          const gidMatch = (clean.match(/[?&#]gid=(\d+)/i) || []);
+          const gidPart = gidMatch[1] ? `gid=${encodeURIComponent(gidMatch[1])}&` : '';
+          return `https://docs.google.com/spreadsheets/d/e/${clean.split('/d/e/')[1].split('/')[0]}/pub?${gidPart}single=true&output=csv`;
+        }
+        return clean;
+      }
+
+      function loadSyncConfig() {
+        const def = getDefaultSyncConfig();
+        try {
+          const raw = window.localStorage.getItem(SYNC_CONFIG_KEY);
+          if (!raw) return def;
+          const parsed = JSON.parse(raw);
+          const interval = Number(parsed && parsed.intervalMinutes);
+          const savedUrl = String((parsed && parsed.url) || '').trim();
+          const savedSubUrl = String((parsed && parsed.subUrl) || '').trim();
+          const resolvedUrl = savedUrl ? normalizeRemoteUrl(savedUrl) : deriveCompanionSheetUrl(savedSubUrl, 'gia');
+          const resolvedSubUrl = savedSubUrl ? normalizeRemoteUrl(savedSubUrl) : deriveCompanionSheetUrl(savedUrl, 'sub');
+          return {
+            url: resolvedUrl || def.url,
+            subUrl: resolvedSubUrl || def.subUrl,
+            stUrl: normalizeRemoteUrl((parsed && parsed.stUrl) || def.stUrl) || def.stUrl,
+            soUrl: normalizeRemoteUrl((parsed && parsed.soUrl) || def.soUrl) || def.soUrl,
+            intervalMinutes: Number.isFinite(interval) && interval >= 0 ? Math.min(1440, Math.floor(interval)) : def.intervalMinutes,
+            autoOnOpen: true,
+            lastSyncTime: (parsed && parsed.lastSyncTime) || null,
+            lastSyncCount: Number((parsed && parsed.lastSyncCount) || 0) || 0
+          };
+        } catch (err) {
+          return def;
+        }
+      }
+
+      function saveSyncConfig(cfg) {
+        try {
+          window.localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(cfg));
+        } catch (err) {}
+      }
+
+      function appendCacheBuster(targetUrl) {
+        try {
+          const parsed = new URL(targetUrl);
+          parsed.searchParams.set('_sync_ts', String(Date.now()));
+          return parsed.toString();
+        } catch (err) {
+          const sep = targetUrl.includes('?') ? '&' : '?';
+          return `${targetUrl}${sep}_sync_ts=${Date.now()}`;
+        }
+      }
+
+      function formatNowStamp() {
+        const d = new Date();
+        const dd = String(d.getDate()).padStart(2, '0');
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const hh = String(d.getHours()).padStart(2, '0');
+        const min = String(d.getMinutes()).padStart(2, '0');
+        return `${dd}/${mm} ${hh}:${min}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      const els = {
+        pageTitle: document.getElementById('pageTitle'),
+        headerTitle: document.getElementById('headerTitle'),
+        headerLastUpdated: document.getElementById('headerLastUpdated'),
+        searchForm: document.getElementById('searchForm'),
+        searchInput: document.getElementById('searchInput'),
+        searchDropdown: document.getElementById('searchDropdown'),
+        clearBtnDesktop: document.getElementById('clearBtnDesktop'),
+        toastBox: document.getElementById('toastBox'),
+        toastContent: document.getElementById('toastContent'),
+        toastText: document.getElementById('toastText'),
+        toastClose: document.getElementById('toastClose'),
+        panelSearch: document.getElementById('panelSearch'),
+        statSn: document.getElementById('statSn'),
+        statVh: document.getElementById('statVh'),
+        filterGroup: document.getElementById('filterGroup'),
+        tableBody: document.getElementById('tableBody'),
+        emptyBox: document.getElementById('emptyBox'),
+        showAllBtn: document.getElementById('showAllBtn'),
+        multiSelectedShareBar: document.getElementById('multiSelectedShareBar'),
+        selectedShareCount: document.getElementById('selectedShareCount'),
+        shareAllSelectedSnBtn: document.getElementById('shareAllSelectedSnBtn'),
+        shareAllSelectedVhBtn: document.getElementById('shareAllSelectedVhBtn'),
+        searchDetailTwoCols: document.getElementById('searchDetailTwoCols'),
+        detailModelSubtitle: document.getElementById('detailModelSubtitle'),
+        detailActiveModelBadge: document.getElementById('detailActiveModelBadge'),
+        detailSnTitle: document.getElementById('detailSnTitle'),
+        detailSnPrice: document.getElementById('detailSnPrice'),
+        detailSnBuyBonus: document.getElementById('detailSnBuyBonus'),
+        detailSnSellBonus: document.getElementById('detailSnSellBonus'),
+        detailSnFinalPrice: document.getElementById('detailSnFinalPrice'),
+        detailVhTitle: document.getElementById('detailVhTitle'),
+        detailVhPrice: document.getElementById('detailVhPrice'),
+        detailVhBuyBonus: document.getElementById('detailVhBuyBonus'),
+        detailVhSellBonus: document.getElementById('detailVhSellBonus'),
+        detailVhFinalPrice: document.getElementById('detailVhFinalPrice'),
+        copySnBtn: document.getElementById('copySnBtn'),
+        shareSnBtn: document.getElementById('shareSnBtn'),
+        copyVhBtn: document.getElementById('copyVhBtn'),
+        shareVhBtn: document.getElementById('shareVhBtn'),
+        productImagePreviewBox: document.getElementById('productImagePreviewBox'),
+        detailProductImage: document.getElementById('detailProductImage'),
+        detailProductCategory: document.getElementById('detailProductCategory'),
+        detailProductImageTitle: document.getElementById('detailProductImageTitle'),
+        detailProductImageDesc: document.getElementById('detailProductImageDesc'),
+        uploadProductImageInput: document.getElementById('uploadProductImageInput'),
+        removeProductImageBtn: document.getElementById('removeProductImageBtn'),
+        panelDealers: document.getElementById('panelDealers'),
+        dealerStatTotal: document.getElementById('dealerStatTotal'),
+        dealerStatFiltered: document.getElementById('dealerStatFiltered'),
+        dealerTableBody: document.getElementById('dealerTableBody'),
+        dealerEmptyBox: document.getElementById('dealerEmptyBox'),
+        dealerEmptyText: document.getElementById('dealerEmptyText'),
+        dealerPaginationBar: document.getElementById('dealerPaginationBar'),
+        dealerPageIndicator: document.getElementById('dealerPageIndicator'),
+        dealerPrevPageBtn: document.getElementById('dealerPrevPageBtn'),
+        dealerNextPageBtn: document.getElementById('dealerNextPageBtn'),
+        dealerDetailCard: document.getElementById('dealerDetailCard'),
+        dealerDetailMcsCode: document.getElementById('dealerDetailMcsCode'),
+        dealerDetailChannelName: document.getElementById('dealerDetailChannelName'),
+        dealerDetailProvince: document.getElementById('dealerDetailProvince'),
+        dealerDetailSalesRep: document.getElementById('dealerDetailSalesRep'),
+        panelSt: document.getElementById('panelSt'),
+        stStatTotalQty: document.getElementById('stStatTotalQty'),
+        stStatDealerCount: document.getElementById('stStatDealerCount'),
+        stRepFilterGroup: document.getElementById('stRepFilterGroup'),
+        stTableBody: document.getElementById('stTableBody'),
+        stEmptyBox: document.getElementById('stEmptyBox'),
+        panelSo: document.getElementById('panelSo'),
+        soStatTotalQty: document.getElementById('soStatTotalQty'),
+        soStatDealerCount: document.getElementById('soStatDealerCount'),
+        soRepFilterGroup: document.getElementById('soRepFilterGroup'),
+        soTableBody: document.getElementById('soTableBody'),
+        soEmptyBox: document.getElementById('soEmptyBox'),
+        bottomTabSearch: document.getElementById('bottomTabSearch'),
+        bottomTabDealers: document.getElementById('bottomTabDealers'),
+        bottomTabSt: document.getElementById('bottomTabSt'),
+        bottomTabSo: document.getElementById('bottomTabSo')
+      };
+
+      let syncConfig = loadSyncConfig();
+      const initialDealers = loadDealersData();
+      const state = {
+        activeTab: 'search',
+        query: '',
+        filter: 'all',
+        selectedModel: '',
+        checkedModels: [],
+        data: loadData(),
+        dealers: initialDealers,
+        dealerQuery: '',
+        dealerPage: 1,
+        selectedDealerKey: '',
+        stRows: loadStData(),
+        stHeader: loadStHeader(),
+        stRepFilter: 'all',
+        stQuery: '',
+        soRows: sanitizeSoRows(loadSoData(), initialDealers),
+        soRepFilter: 'all',
+        soQuery: ''
+      };
+
+      function getTeamSalesReps() {
+        const ordered = [];
+        const seen = new Set();
+
+        (state.dealers || []).forEach((d) => {
+          const rep = String(d.salesRep || '').trim();
+          const key = normalizePersonKey(rep);
+          if (!rep || seen.has(key)) return;
+          if (key.includes('nguyen thanh')) return;
+          if (ordered.length < 5) {
+            seen.add(key);
+            ordered.push(rep);
+          }
+        });
+        return ordered;
+      }
+
+      function resolveStSalesRep(row, dealerBySiteKey, dealerByMcsKey) {
+        if (row.salesRep) return row.salesRep;
+        const siteKey = normalizePersonKey(row.toSiteName);
+        if (siteKey && dealerBySiteKey.has(siteKey)) {
+          return dealerBySiteKey.get(siteKey);
+        }
+        const mcsKey = normModel(row.toSiteName);
+        if (mcsKey && dealerByMcsKey.has(mcsKey)) {
+          return dealerByMcsKey.get(mcsKey);
+        }
+        return '';
+      }
+
+      function getFilteredStRows() {
+        const selectedRepKey = state.stRepFilter !== 'all' ? normalizePersonKey(state.stRepFilter) : '';
+        const q = String(state.stQuery || '').trim().toLowerCase();
+
+        const dealerBySiteKey = new Map();
+        const dealerByMcsKey = new Map();
+        (state.dealers || []).forEach((d) => {
+          const rep = String(d.salesRep || '').trim();
+          if (!rep) return;
+          if (d.channelName) dealerBySiteKey.set(normalizePersonKey(d.channelName), rep);
+          if (d.mcsCode) dealerByMcsKey.set(normModel(d.mcsCode), rep);
+        });
+
+        return (state.stRows || []).filter((r) => {
+          const resolvedRep = resolveStSalesRep(r, dealerBySiteKey, dealerByMcsKey);
+          const resolvedKey = normalizePersonKey(resolvedRep);
+          if (resolvedKey.includes('nguyen thanh')) return false;
+
+          if (selectedRepKey) {
+            if (!resolvedKey || resolvedKey !== selectedRepKey) return false;
+          }
+
+          if (q) {
+            return (
+              String(r.toSiteName || '').toLowerCase().includes(q) ||
+              String(r.modelCode || '').toLowerCase().includes(q) ||
+              String(resolvedRep || '').toLowerCase().includes(q)
+            );
+          }
+          return true;
+        });
+      }
+
+      function renderStRepFilters() {
+        if (!els.stRepFilterGroup) return;
+        const teamReps = getTeamSalesReps();
+        const chips = [
+          `<span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1 shrink-0">Sales Rep:</span>`,
+          `<button type="button" data-st-rep="all" class="st-rep-chip px-3.5 py-1.5 rounded-xl text-xs font-semibold ${state.stRepFilter === 'all' ? 'bg-slate-900 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200/80'} cursor-pointer transition shrink-0">Tất cả</button>`
+        ];
+        teamReps.forEach((rep) => {
+          if (normalizePersonKey(rep).includes('nguyen thanh')) return;
+          const active = normalizePersonKey(state.stRepFilter) === normalizePersonKey(rep);
+          chips.push(
+            `<button type="button" data-st-rep="${escapeHtml(rep)}" class="st-rep-chip px-3.5 py-1.5 rounded-xl text-xs font-semibold ${active ? 'bg-amber-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200/80'} cursor-pointer transition shrink-0">${escapeHtml(rep)}</button>`
+          );
+        });
+        els.stRepFilterGroup.innerHTML = chips.join('');
+      }
+
+      function renderStView() {
+        updateClearBtnVisibility();
+        renderStRepFilters();
+        if (!els.stTableBody || !els.stEmptyBox) return;
+
+        const filtered = getFilteredStRows();
+        const groupedMap = new Map();
+        let grandTotalQty = 0;
+
+        filtered.forEach((r) => {
+          const qty = Number.isFinite(r.sellthruQty) ? r.sellthruQty : 0;
+          grandTotalQty += qty;
+          const siteLabel = String(r.toSiteName || '—').trim() || '—';
+          const siteKey = normalizePersonKey(siteLabel) || siteLabel;
+
+          if (!groupedMap.has(siteKey)) {
+            groupedMap.set(siteKey, {
+              toSiteName: siteLabel,
+              totalQty: 0,
+              models: new Map()
+            });
+          }
+          const group = groupedMap.get(siteKey);
+          group.totalQty += qty;
+          const mCode = normModel(r.modelCode) || '—';
+          group.models.set(mCode, (group.models.get(mCode) || 0) + qty);
+        });
+
+        const groupedRows = Array.from(groupedMap.values()).sort((a, b) => b.totalQty - a.totalQty);
+
+        if (els.stStatTotalQty) els.stStatTotalQty.textContent = formatPlainNum(grandTotalQty);
+        if (els.stStatDealerCount) els.stStatDealerCount.textContent = String(groupedRows.length);
+
+        if (!groupedRows.length) {
+          els.stTableBody.innerHTML = '';
+          els.stEmptyBox.classList.remove('hidden');
+          return;
+        }
+
+        els.stEmptyBox.classList.add('hidden');
+        els.stTableBody.innerHTML = groupedRows.map((g, idx) => {
+          const sortedModels = Array.from(g.models.entries()).sort((a, b) => b[1] - a[1]);
+          const pillsHtml = sortedModels
+            .map(([code, q]) => `
+              <span class="st-model-pill">
+                <span class="model-code font-bold text-slate-900">${escapeHtml(code)}</span>
+                <span class="st-qty-tag">${escapeHtml(formatPlainNum(q))}</span>
+              </span>
+            `)
+            .join('');
+
+          return `
+            <tr class="st-dealer-row hover:bg-amber-50/40 transition align-top">
+              <td class="py-3 pl-2.5 sm:pl-4 pr-1.5 sm:pr-2.5 border-r border-slate-200/80">
+                <div class="flex flex-col gap-1.5 min-w-0">
+                  <div class="flex items-start gap-2 min-w-0">
+                    <span class="st-rank-badge tabular-nums">${idx + 1}</span>
+                    <span class="font-bold text-slate-900 leading-snug break-words text-xs sm:text-sm pt-0.5">${escapeHtml(g.toSiteName)}</span>
+                  </div>
+                  <div class="pl-8">
+                    <span class="st-total-pill tabular-nums">
+                      <svg class="w-2.5 h-2.5 text-orange-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                      </svg>
+                      Tổng: <strong>${escapeHtml(formatPlainNum(g.totalQty))}</strong>
+                    </span>
+                  </div>
+                </div>
+              </td>
+              <td class="py-3 pl-1.5 sm:pl-2.5 pr-2.5 sm:pr-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 w-full">
+                  ${pillsHtml}
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function parseStFromCsvText(text) {
+        const trimmed = String(text || '').trim();
+        if (!trimmed) return [];
+        const rawRows = parseCsvRows(trimmed);
+        if (!rawRows.length) return [];
+
+        let headerIdx = 0;
+        for (let i = 0; i < Math.min(5, rawRows.length); i++) {
+          const rowLower = rawRows[i].map((c) => String(c || '').trim().toLowerCase());
+          if (rowLower.some((h) => h.includes('site') || h.includes('model') || h.includes('sellthru') || h.includes('qty'))) {
+            headerIdx = i;
+            break;
+          }
+        }
+
+        const headerRow = rawRows[headerIdx].map((c) => String(c || '').trim().toLowerCase());
+        const findCol = (candidates, fallbackIdx) => {
+          for (const cand of candidates) {
+            const idx = headerRow.findIndex((h) => h === cand || h.includes(cand));
+            if (idx !== -1) return idx;
+          }
+          return fallbackIdx;
+        };
+
+        const hasHeader = headerRow.some((h) =>
+          h.includes('to site') || h.includes('site') || h.includes('model') || h.includes('sellthru') || h.includes('qty')
+        );
+
+        const siteIdx = hasHeader ? findCol(['to site name', 'to_site_name', 'tosite', 'site name', 'to site'], 0) : 0;
+        const modelIdx = hasHeader ? findCol(['model code', 'model_code', 'modelcode', 'model'], 1) : 1;
+        const qtyIdx = hasHeader ? findCol(['sellthru_qty', 'sellthru qty', 'sellthru', 'qty', 'số lượng'], 2) : 2;
+        const repIdx = hasHeader ? findCol(['sales rep', 'sales_rep', 'salesrep', 'sales'], -1) : -1;
+
+        const startIdx = hasHeader ? headerIdx + 1 : 0;
+        const result = [];
+        for (let i = startIdx; i < rawRows.length; i++) {
+          const r = rawRows[i];
+          if (!Array.isArray(r)) continue;
+          const toSiteName = String(r[siteIdx] || '').trim();
+          const modelCode = normModel(r[modelIdx]);
+          const qtyNum = parseNum(r[qtyIdx]);
+          const salesRep = repIdx >= 0 ? String(r[repIdx] || '').trim() : '';
+          if (!toSiteName && !modelCode) continue;
+          result.push({
+            toSiteName: toSiteName || '—',
+            modelCode: modelCode || '—',
+            sellthruQty: qtyNum !== null && Number.isFinite(qtyNum) ? qtyNum : 0,
+            salesRep
+          });
+        }
+        return sanitizeStRows(result);
+      }
+
+      async function fetchCsvWithFallback(targetUrl) {
+        const attempts = [
+          () => fetch(appendCacheBuster(targetUrl), { cache: 'no-store' }),
+          () => fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(appendCacheBuster(targetUrl))}`),
+          () => fetch(`https://corsproxy.io/?${encodeURIComponent(appendCacheBuster(targetUrl))}`)
+        ];
+        for (const runFetch of attempts) {
+          try {
+            const res = await runFetch();
+            if (res && res.ok) {
+              const txt = await res.text();
+              if (txt && !/^\s*<!doctype html|<html[\s>]/i.test(txt)) {
+                return txt;
+              }
+            }
+          } catch (e) {}
+        }
+        throw new Error('Không thể tải dữ liệu CSV.');
+      }
+
+      async function syncStHeaderTime() {
+        try {
+          const giaUrl = normalizeRemoteUrl(syncConfig.url || DEFAULT_CSV_URL);
+          if (!giaUrl) return;
+          const text = await fetchCsvWithFallback(giaUrl);
+          const rows = parseCsvRows(text);
+          const cellA = (r) => (rows[r] && rows[r][0] !== undefined ? String(rows[r][0] || '').trim() : '');
+          const patch = {};
+          const dST = cellA(2), dSO = cellA(3);
+          if (dST) patch.updated = dST;
+          if (dSO) patch.soUpdated = dSO;
+          if (dST || dSO) {
+            state.stHeader = Object.assign({}, state.stHeader, patch);
+            saveStHeader(state.stHeader);
+            renderHeaderTitle();
+          }
+        } catch (e) {}
+      }
+
+      async function syncStFromUrl(isSilent) {
+        syncStHeaderTime();
+        const stTargetUrl = normalizeRemoteUrl(syncConfig.stUrl || DEFAULT_ST_CSV_URL);
+        if (!stTargetUrl) return false;
+
+        try {
+          const text = await fetchCsvWithFallback(stTargetUrl);
+          try {
+            const stRowsRaw = parseCsvRows(text);
+            const c2 = stRowsRaw[1] && stRowsRaw[1][2] !== undefined ? String(stRowsRaw[1][2] || '').trim() : '';
+            if (c2) {
+              state.stHeader = Object.assign({}, state.stHeader, { month: formatStMonth(c2) });
+              saveStHeader(state.stHeader);
+              renderHeaderTitle();
+            }
+          } catch (e2) {}
+          const parsedSt = parseStFromCsvText(text);
+          if (!parsedSt.length) {
+            throw new Error('Sheet ST không có dữ liệu hợp lệ.');
+          }
+          state.stRows = parsedSt;
+          saveStData(parsedSt);
+          renderStView();
+          if (!isSilent) {
+            showToast(`Đã cập nhật ${parsedSt.length} dòng số bán từ sheet ST.`, 'success');
+          }
+          return true;
+        } catch (err) {
+          renderStView();
+          if (!isSilent) {
+            showToast('Đang hiển thị dữ liệu ST lưu tạm.', 'info');
+          }
+          return false;
+        }
+      }
+
+      function getFilteredSoRows() {
+        const selectedRepKey = state.soRepFilter !== 'all' ? normalizePersonKey(state.soRepFilter) : '';
+        const q = String(state.soQuery || '').trim().toLowerCase();
+
+        return (state.soRows || []).filter((r) => {
+          const resolvedKey = normalizePersonKey(r.salesRep);
+          if (resolvedKey.includes('nguyen thanh')) return false;
+          if (selectedRepKey) {
+            if (!resolvedKey || resolvedKey !== selectedRepKey) return false;
+          }
+          if (q) {
+            return (
+              String(r.siteName || '').toLowerCase().includes(q) ||
+              String(r.modelCode || '').toLowerCase().includes(q) ||
+              String(r.salesRep || '').toLowerCase().includes(q)
+            );
+          }
+          return true;
+        });
+      }
+
+      function renderSoRepFilters() {
+        if (!els.soRepFilterGroup) return;
+        const chips = [
+          `<span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1 shrink-0">Sales Rep:</span>`,
+          `<button type="button" data-so-rep="all" class="so-rep-chip px-3.5 py-1.5 rounded-xl text-xs font-semibold ${state.soRepFilter === 'all' ? 'bg-slate-900 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200/80'} cursor-pointer transition shrink-0">Tất cả</button>`
+        ];
+        ALLOWED_SO_SALES_REPS.forEach((rep) => {
+          if (normalizePersonKey(rep).includes('nguyen thanh')) return;
+          const active = normalizePersonKey(state.soRepFilter) === normalizePersonKey(rep);
+          chips.push(
+            `<button type="button" data-so-rep="${escapeHtml(rep)}" class="so-rep-chip px-3.5 py-1.5 rounded-xl text-xs font-semibold ${active ? 'bg-blue-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200/80'} cursor-pointer transition shrink-0">${escapeHtml(rep)}</button>`
+          );
+        });
+        els.soRepFilterGroup.innerHTML = chips.join('');
+      }
+
+      function renderSoView() {
+        updateClearBtnVisibility();
+        renderSoRepFilters();
+        if (!els.soTableBody || !els.soEmptyBox) return;
+
+        const filtered = getFilteredSoRows();
+        const groupedMap = new Map();
+        let grandTotalQty = 0;
+
+        filtered.forEach((r) => {
+          const qty = Number.isFinite(r.selloutQty) ? r.selloutQty : 0;
+          grandTotalQty += qty;
+          const siteLabel = String(r.siteName || '—').trim() || '—';
+          const siteKey = normalizePersonKey(siteLabel) || siteLabel;
+
+          if (!groupedMap.has(siteKey)) {
+            groupedMap.set(siteKey, {
+              siteName: siteLabel,
+              totalQty: 0,
+              models: new Map()
+            });
+          }
+          const group = groupedMap.get(siteKey);
+          group.totalQty += qty;
+          const mCode = normModel(r.modelCode) || '—';
+          group.models.set(mCode, (group.models.get(mCode) || 0) + qty);
+        });
+
+        const groupedRows = Array.from(groupedMap.values()).sort((a, b) => b.totalQty - a.totalQty);
+
+        if (els.soStatTotalQty) els.soStatTotalQty.textContent = formatPlainNum(grandTotalQty);
+        if (els.soStatDealerCount) els.soStatDealerCount.textContent = String(groupedRows.length);
+
+        if (!groupedRows.length) {
+          els.soTableBody.innerHTML = '';
+          els.soEmptyBox.classList.remove('hidden');
+          return;
+        }
+
+        els.soEmptyBox.classList.add('hidden');
+        els.soTableBody.innerHTML = groupedRows.map((g, idx) => {
+          const sortedModels = Array.from(g.models.entries()).sort((a, b) => b[1] - a[1]);
+          const pillsHtml = sortedModels
+            .map(([code, q]) => `
+              <span class="st-model-pill">
+                <span class="model-code font-bold text-slate-900">${escapeHtml(code)}</span>
+                <span class="st-qty-tag">${escapeHtml(formatPlainNum(q))}</span>
+              </span>
+            `)
+            .join('');
+
+          return `
+            <tr class="st-dealer-row hover:bg-blue-50/40 transition align-top">
+              <td class="py-3 pl-2.5 sm:pl-4 pr-1.5 sm:pr-2.5 border-r border-slate-200/80">
+                <div class="flex flex-col gap-1.5 min-w-0">
+                  <div class="flex items-start gap-2 min-w-0">
+                    <span class="st-rank-badge tabular-nums" style="background:#dbeafe; color:#1e40af; border-color:#bfdbfe;">${idx + 1}</span>
+                    <span class="font-bold text-slate-900 leading-snug break-words text-xs sm:text-sm pt-0.5">${escapeHtml(g.siteName)}</span>
+                  </div>
+                  <div class="pl-8">
+                    <span class="st-total-pill tabular-nums" style="background:linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); color:#1d4ed8; border-color:rgba(59, 130, 246, 0.35);">
+                      <svg class="w-2.5 h-2.5 text-blue-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                      </svg>
+                      Tổng: <strong style="color:#1e40af;">${escapeHtml(formatPlainNum(g.totalQty))}</strong>
+                    </span>
+                  </div>
+                </div>
+              </td>
+              <td class="py-3 pl-1.5 sm:pl-2.5 pr-2.5 sm:pr-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 w-full">
+                  ${pillsHtml}
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function parseSoFromCsvText(text) {
+        const trimmed = String(text || '').trim();
+        if (!trimmed) return [];
+        const rawRows = parseCsvRows(trimmed);
+        if (!rawRows.length) return [];
+
+        let headerIdx = 0;
+        for (let i = 0; i < Math.min(5, rawRows.length); i++) {
+          const rowLower = rawRows[i].map((c) => String(c || '').trim().toLowerCase());
+          if (rowLower.some((h) => h.includes('site') || h.includes('model') || h.includes('sellout') || h.includes('qty'))) {
+            headerIdx = i;
+            break;
+          }
+        }
+
+        const headerRow = rawRows[headerIdx].map((c) => String(c || '').trim().toLowerCase());
+        const findCol = (candidates, fallbackIdx) => {
+          for (const cand of candidates) {
+            const idx = headerRow.findIndex((h) => h === cand || h.includes(cand));
+            if (idx !== -1) return idx;
+          }
+          return fallbackIdx;
+        };
+
+        const hasHeader = headerRow.some((h) =>
+          h.includes('site') || h.includes('model') || h.includes('sellout') || h.includes('qty') || h.includes('sales')
+        );
+
+        const siteIdx = hasHeader ? findCol(['site name', 'site_name', 'sitename', 'site', 'dealer name'], 0) : 0;
+        const siteIdIdx = hasHeader ? findCol(['site id', 'site_id', 'siteid', 'mcs code'], -1) : -1;
+        const modelIdx = hasHeader ? findCol(['model code', 'model_code', 'modelcode', 'model'], 1) : 1;
+        const qtyIdx = hasHeader ? findCol(['sellout_qty', 'sellout qty', 'sellout', 'qty', 'số lượng'], 2) : 2;
+        const repIdx = hasHeader ? findCol(['sales rep', 'sales_rep', 'salesrep', 'sales', 'sr'], -1) : -1;
+        const grpIdx = hasHeader ? findCol(['site group', 'site_group', 'group'], -1) : -1;
+
+        const startIdx = hasHeader ? headerIdx + 1 : 0;
+        const result = [];
+        for (let i = startIdx; i < rawRows.length; i++) {
+          const r = rawRows[i];
+          if (!Array.isArray(r)) continue;
+          const siteName = String(r[siteIdx] || '').trim();
+          const siteId = siteIdIdx >= 0 ? String(r[siteIdIdx] || '').trim() : '';
+          const modelCode = normModel(r[modelIdx]);
+          const qtyNum = parseNum(r[qtyIdx]);
+          const salesRep = repIdx >= 0 ? String(r[repIdx] || '').trim() : '';
+          const siteGroup = grpIdx >= 0 ? String(r[grpIdx] || '').trim() : '';
+          if (!siteName && !modelCode) continue;
+          result.push({
+            siteName: siteName || siteId || '—',
+            siteId,
+            modelCode: modelCode || '—',
+            selloutQty: qtyNum !== null && Number.isFinite(qtyNum) ? qtyNum : 0,
+            salesRep,
+            siteGroup
+          });
+        }
+        return sanitizeSoRows(result, state.dealers);
+      }
+
+      async function syncSoFromUrl(isSilent) {
+        syncStHeaderTime();
+        const soTargetUrl = normalizeRemoteUrl(syncConfig.soUrl || DEFAULT_SO_CSV_URL);
+        if (!soTargetUrl) return false;
+
+        try {
+          const text = await fetchCsvWithFallback(soTargetUrl);
+          try {
+            const soRowsRaw = parseCsvRows(text);
+            const b2 = soRowsRaw[1] && soRowsRaw[1][1] !== undefined ? String(soRowsRaw[1][1] || '').trim() : '';
+            if (b2) {
+              state.stHeader = Object.assign({}, state.stHeader, { soMonth: formatStMonth(b2) });
+              saveStHeader(state.stHeader);
+              renderHeaderTitle();
+            }
+          } catch (e2) {}
+          const parsedSo = parseSoFromCsvText(text);
+          if (parsedSo.length) {
+            state.soRows = parsedSo;
+            saveSoData(parsedSo);
+          }
+          renderSoView();
+          if (!isSilent) {
+            showToast(`Đã cập nhật ${state.soRows.length} dòng số bán từ sheet SO.`, 'success');
+          }
+          return true;
+        } catch (err) {
+          renderSoView();
+          if (!isSilent) {
+            showToast('Đang hiển thị dữ liệu SO lưu tạm.', 'info');
+          }
+          return false;
+        }
+      }
+
+      function updateClearBtnVisibility() {
+        if (!els.clearBtnDesktop) return;
+        if (state.activeTab === 'dealers') {
+          els.clearBtnDesktop.classList.toggle('hidden', !String(state.dealerQuery || '').trim());
+          return;
+        }
+        if (state.activeTab === 'st') {
+          els.clearBtnDesktop.classList.toggle('hidden', !String(state.stQuery || '').trim());
+          return;
+        }
+        if (state.activeTab === 'so') {
+          els.clearBtnDesktop.classList.toggle('hidden', !String(state.soQuery || '').trim());
+          return;
+        }
+        const hasQuery = Boolean(state.query.trim()) || (Array.isArray(state.checkedModels) && state.checkedModels.length > 0) || Boolean(state.selectedModel);
+        els.clearBtnDesktop.classList.toggle('hidden', !hasQuery);
+      }
+
+      function showToast(msg, type) {
+        if (!els.toastBox || !els.toastContent || !els.toastText) return;
+        const palette = {
+          success: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+          error: 'bg-rose-50 text-rose-800 border-rose-200',
+          info: 'bg-indigo-50 text-indigo-800 border-indigo-200'
+        };
+        els.toastContent.className = `px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-medium border flex items-center justify-between gap-3 shadow-xs ${palette[type] || palette.info}`;
+        els.toastText.textContent = msg;
+        els.toastBox.classList.remove('hidden');
+      }
+
+      function hideToast() {
+        if (els.toastBox) els.toastBox.classList.add('hidden');
+      }
+
+      function renderHeaderTitle() {
+        const a1Val = state.data && typeof state.data.a1Title === 'string' ? state.data.a1Title.trim() : '';
+        const a2Val = state.data && typeof state.data.a2Updated === 'string' ? state.data.a2Updated.trim() : '';
+        const titleText = a1Val ? `Samsung ${a1Val}` : 'Samsung';
+        const isSt = state.activeTab === 'st';
+        const isSo = state.activeTab === 'so';
+        const hd = state.stHeader || { month: '', updated: '', soMonth: '', soUpdated: '' };
+        const isPrice = state.activeTab === 'search';
+        const priceMonth = formatMonthYearFromDate(a2Val);
+        if (els.pageTitle) els.pageTitle.textContent = titleText;
+        if (els.headerTitle) els.headerTitle.textContent = isSt ? (hd.month ? `SellThru ${hd.month}` : 'SellThru') : (isSo ? (hd.soMonth ? `SellOut ${hd.soMonth}` : 'SellOut') : (isPrice ? (priceMonth ? `Giá ${priceMonth}` : 'Giá') : titleText));
+        if (els.headerLastUpdated) els.headerLastUpdated.style.display = '';
+        if (els.headerLastUpdated) {
+          const upd = isSt ? hd.updated : (isSo ? hd.soUpdated : a2Val);
+          els.headerLastUpdated.textContent = upd ? `Cập nhật lần cuối: ${upd}` : 'Cập nhật lần cuối: —';
+        }
+      }
+
+      function setNavButtonStyle(btn, isActive, activeKind) {
+        if (!btn) return;
+        btn.classList.remove('nav-pill-active-search', 'nav-pill-active-dealers', 'nav-pill-active-st', 'nav-pill-active-so', 'nav-pill-active-kpi', 'nav-pill-active-data', 'nav-pill-idle');
+        if (isActive) {
+          if (activeKind === 'dealers') btn.classList.add('nav-pill-active-dealers');
+          else if (activeKind === 'st') btn.classList.add('nav-pill-active-st');
+          else if (activeKind === 'so') btn.classList.add('nav-pill-active-so');
+          else btn.classList.add('nav-pill-active-search');
+        } else {
+          btn.classList.add('nav-pill-idle');
+        }
+      }
+
+      function switchMainTab(tabName) {
+        if (window.__allowedTabs && window.__allowedTabs.length && window.__allowedTabs.indexOf(tabName) === -1) tabName = 'search';
+        const targetTab = tabName === 'dealers'
+          ? 'dealers'
+          : (tabName === 'st' ? 'st' : (tabName === 'so' ? 'so' : 'search'));
+        state.activeTab = targetTab;
+        renderHeaderTitle();
+
+        if (els.panelSearch) els.panelSearch.classList.toggle('hidden', targetTab !== 'search');
+        if (els.panelDealers) els.panelDealers.classList.toggle('hidden', targetTab !== 'dealers');
+        if (els.panelSt) els.panelSt.classList.toggle('hidden', targetTab !== 'st');
+        if (els.panelSo) els.panelSo.classList.toggle('hidden', targetTab !== 'so');
+
+        if (els.searchForm) els.searchForm.classList.remove('hidden');
+
+        setNavButtonStyle(els.bottomTabSearch, targetTab === 'search', 'search');
+        setNavButtonStyle(els.bottomTabDealers, targetTab === 'dealers', 'dealers');
+        setNavButtonStyle(els.bottomTabSt, targetTab === 'st', 'st');
+        setNavButtonStyle(els.bottomTabSo, targetTab === 'so', 'so');
+
+        if (els.searchDropdown) els.searchDropdown.classList.add('hidden');
+
+        if (els.searchInput) {
+          if (targetTab === 'dealers') {
+            els.searchInput.placeholder = 'Tìm đại lý: MCS Code, Channel Name, MCS Province, Sales Rep...';
+            els.searchInput.value = state.dealerQuery || '';
+          } else if (targetTab === 'st') {
+            els.searchInput.placeholder = 'Tìm To Site Name hoặc Model Code trong sheet ST...';
+            els.searchInput.value = state.stQuery || '';
+          } else if (targetTab === 'so') {
+            els.searchInput.placeholder = 'Tìm Site Name hoặc Model Code trong sheet SO...';
+            els.searchInput.value = state.soQuery || '';
+          } else {
+            els.searchInput.placeholder = 'Gõ một phần mã Model (VD: RT22, WA80, RF59)...';
+            els.searchInput.value = state.query || '';
+          }
+        }
+
+        updateClearBtnVisibility();
+
+        if (targetTab === 'dealers') {
+          renderDealersView();
+          syncDealersFromUrl(true);
+        } else if (targetTab === 'st') {
+          renderStView();
+          syncStFromUrl(true);
+        } else if (targetTab === 'so') {
+          renderSoView();
+          syncSoFromUrl(true);
+        } else {
+          renderStats();
+          renderTable();
+        }
+      }
+
+      function parseCsvRows(text) {
+        const rows = [];
+        let row = [];
+        let cur = '';
+        let inQuotes = false;
+        const src = String(text || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+
+        for (let i = 0; i < src.length; i++) {
+          const ch = src[i];
+          if (ch === '"') {
+            if (inQuotes && src[i + 1] === '"') {
+              cur += '"';
+              i++;
+            } else {
+              inQuotes = !inQuotes;
+            }
+          } else if (ch === ',' && !inQuotes) {
+            row.push(cur);
+            cur = '';
+          } else if (ch === '\n' && !inQuotes) {
+            row.push(cur);
+            if (row.some((cell) => String(cell).trim() !== '')) {
+              rows.push(row);
+            }
+            row = [];
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+        if (cur.length > 0 || row.length > 0) {
+          row.push(cur);
+          if (row.some((cell) => String(cell).trim() !== '')) {
+            rows.push(row);
+          }
+        }
+        return rows;
+      }
+
+      function parseDealersFromCsvText(text) {
+        const trimmed = String(text || '').trim();
+        if (!trimmed) return [];
+
+        if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
+          try {
+            const json = JSON.parse(trimmed);
+            const arr = Array.isArray(json) ? json : (Array.isArray(json.rows) ? json.rows : []);
+            return sanitizeDealers(arr);
+          } catch (err) {}
+        }
+
+        const delimiter = (!trimmed.includes(',') && trimmed.includes('\t')) ? '\t' : ',';
+        const rawRows = delimiter === '\t'
+          ? trimmed.split('\n').map((line) => line.split('\t'))
+          : parseCsvRows(trimmed);
+
+        if (!rawRows.length) return [];
+
+        const headerRow = rawRows[0].map((c) => String(c || '').trim().toLowerCase());
+        const findCol = (candidates, fallbackIdx) => {
+          for (const cand of candidates) {
+            const idx = headerRow.findIndex((h) => h === cand || h.includes(cand));
+            if (idx !== -1) return idx;
+          }
+          return fallbackIdx;
+        };
+
+        const hasHeader = headerRow.some((h) =>
+          h.includes('mcs') || h.includes('channel') || h.includes('province') || h.includes('sales') || h.includes('rep') || h.includes('city')
+        );
+
+        const mcsIdx = hasHeader ? findCol(['mcs code', 'mcs_code', 'mcscode', 'mcs'], 0) : 0;
+        const chIdx = hasHeader ? findCol(['channel name', 'channel_name', 'channelname', 'channel', 'chanel'], 1) : 1;
+        const provIdx = hasHeader ? findCol(['mcs province', 'province', 'city', 'tỉnh'], 2) : 2;
+        const repIdx = hasHeader ? findCol(['sales rep', 'sales_rep', 'salesrep', 'sales'], 3) : 3;
+
+        const startIdx = hasHeader ? 1 : 0;
+        const result = [];
+        for (let i = startIdx; i < rawRows.length; i++) {
+          const r = rawRows[i];
+          if (!Array.isArray(r)) continue;
+          const mcsCode = String(r[mcsIdx] || '').trim();
+          const channelName = String(r[chIdx] || '').trim();
+          const province = String(r[provIdx] || '').trim();
+          const salesRep = String(r[repIdx] || '').trim();
+          if (!mcsCode && !channelName && !province && !salesRep) continue;
+          result.push({
+            key: `${mcsCode || 'row'}_${i}`,
+            mcsCode,
+            channelName,
+            province,
+            salesRep
+          });
+        }
+        return sanitizeDealers(result);
+      }
+
+      function getFilteredDealers() {
+        const q = String(state.dealerQuery || '').trim().toLowerCase();
+        return (state.dealers || []).filter((d) => {
+          if (!q) return true;
+          return (
+            String(d.mcsCode || '').toLowerCase().includes(q) ||
+            String(d.channelName || '').toLowerCase().includes(q) ||
+            String(d.province || '').toLowerCase().includes(q) ||
+            String(d.salesRep || '').toLowerCase().includes(q)
+          );
+        });
+      }
+
+      function renderDealerDetail() {
+        if (!els.dealerDetailCard) return;
+        const pickedKey = String(state.selectedDealerKey || '').trim();
+        const activeDealer = pickedKey ? (state.dealers || []).find((d) => d.key === pickedKey) : null;
+        if (!activeDealer) {
+          els.dealerDetailCard.classList.add('hidden');
+          return;
+        }
+        els.dealerDetailCard.classList.remove('hidden');
+        if (els.dealerDetailMcsCode) els.dealerDetailMcsCode.textContent = activeDealer.mcsCode || '—';
+        if (els.dealerDetailChannelName) els.dealerDetailChannelName.textContent = activeDealer.channelName || '—';
+        if (els.dealerDetailProvince) els.dealerDetailProvince.textContent = activeDealer.province || '—';
+        if (els.dealerDetailSalesRep) els.dealerDetailSalesRep.textContent = activeDealer.salesRep || '—';
+      }
+
+      function buildDealerMcsChannelText(dealer) {
+        if (!dealer) return '';
+        const mcs = String(dealer.mcsCode || '').trim();
+        const channel = String(dealer.channelName || '').trim();
+        return [mcs, channel].filter(Boolean).join(' ');
+      }
+
+      function renderDealersView() {
+        updateClearBtnVisibility();
+        if (!els.dealerTableBody || !els.dealerEmptyBox) return;
+        const filtered = getFilteredDealers();
+        if (els.dealerStatTotal) els.dealerStatTotal.textContent = String((state.dealers || []).length);
+        if (els.dealerStatFiltered) els.dealerStatFiltered.textContent = String(filtered.length);
+
+        if (!filtered.length) {
+          els.dealerTableBody.innerHTML = '';
+          els.dealerEmptyBox.classList.remove('hidden');
+          if (els.dealerPaginationBar) els.dealerPaginationBar.classList.add('hidden');
+          renderDealerDetail();
+          return;
+        }
+
+        els.dealerEmptyBox.classList.add('hidden');
+        const totalPages = Math.max(1, Math.ceil(filtered.length / DEALERS_PER_PAGE));
+        if (state.dealerPage > totalPages) state.dealerPage = totalPages;
+        if (state.dealerPage < 1) state.dealerPage = 1;
+
+        const startIdx = (state.dealerPage - 1) * DEALERS_PER_PAGE;
+        const pageItems = filtered.slice(startIdx, startIdx + DEALERS_PER_PAGE);
+
+        const pickedKey = String(state.selectedDealerKey || '').trim();
+        const selected = pickedKey ? filtered.find((d) => d.key === pickedKey) : null;
+
+        els.dealerTableBody.innerHTML = pageItems.map((d) => {
+          const isSelected = Boolean(selected && d.key === selected.key);
+          const rowBg = isSelected ? 'bg-indigo-50/75' : 'hover:bg-slate-50/90';
+          const repLabel = d.salesRep || '—';
+          return `
+            <tr data-dealer-key="${escapeHtml(d.key)}" class="transition cursor-pointer ${rowBg}">
+              <td class="py-2.5 sm:py-3 pl-2.5 sm:pl-4 pr-1.5 sm:pr-2.5 border-r border-slate-200/70 align-middle">
+                <span
+                  title="${escapeHtml(d.mcsCode || '—')}"
+                  class="model-code text-[11px] sm:text-xs font-bold tracking-tight text-slate-700 hover:text-blue-700 break-all text-left block transition"
+                >${escapeHtml(d.mcsCode || '—')}</span>
+              </td>
+              <td class="py-2.5 sm:py-3 px-1.5 sm:px-2.5 font-semibold text-slate-900 border-r border-slate-200/70 truncate align-middle" title="${escapeHtml(d.channelName || '—')}">${escapeHtml(d.channelName || '—')}</td>
+              <td class="py-2.5 sm:py-3 pl-1.5 sm:pl-2.5 pr-2.5 sm:pr-4 align-middle">
+                <div class="flex items-center justify-between gap-1.5 min-w-0">
+                  <span class="text-[11px] sm:text-xs font-medium text-teal-800 truncate" title="${escapeHtml(repLabel)}">${escapeHtml(repLabel)}</span>
+                  <button
+                    type="button"
+                    data-copy-dealer-key="${escapeHtml(d.key)}"
+                    title="Copy MCS Code và Channel Name"
+                    aria-label="Copy MCS Code và Channel Name"
+                    class="inline-flex items-center justify-center w-6 h-6 rounded-md text-slate-400 hover:text-teal-700 hover:bg-teal-50/80 active:scale-95 transition cursor-pointer shrink-0"
+                  >
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        if (els.dealerPaginationBar) {
+          els.dealerPaginationBar.classList.toggle('hidden', filtered.length <= DEALERS_PER_PAGE);
+        }
+        if (els.dealerPageIndicator) {
+          els.dealerPageIndicator.textContent = `Trang ${state.dealerPage} / ${totalPages} (${filtered.length} đại lý)`;
+        }
+        if (els.dealerPrevPageBtn) {
+          els.dealerPrevPageBtn.disabled = state.dealerPage <= 1;
+        }
+        if (els.dealerNextPageBtn) {
+          els.dealerNextPageBtn.disabled = state.dealerPage >= totalPages;
+        }
+
+        renderDealerDetail();
+      }
+
+      function hasAnyPrice(it) {
+        return it.sn !== null && it.sn !== undefined;
+      }
+
+      function renderStats() {
+        const items = (state.data && state.data.items) || [];
+        if (els.statSn) els.statSn.textContent = String(items.filter((x) => x.sn !== null && x.sn !== undefined).length);
+      }
+
+      function getCategoryRank(item) {
+        const cat = getModelCategory(item.model);
+        const idx = CATEGORY_ORDER.indexOf(cat);
+        return idx === -1 ? CATEGORY_ORDER.length : idx;
+      }
+
+      function getMinPriceForSort(item) {
+        const prices = [item.sn].filter((v) => v !== null && v !== undefined && Number.isFinite(v));
+        if (!prices.length) return Number.POSITIVE_INFINITY;
+        return Math.min(...prices);
+      }
+
+      function getFilteredList() {
+        const q = normModel(state.query);
+        const checkedSet = new Set((state.checkedModels || []).map(normModel).filter(Boolean));
+        const hasChecked = checkedSet.size > 0;
+
+        const list = ((state.data && state.data.items) || []).filter(hasAnyPrice).filter((it) => {
+          if (state.filter !== 'all' && getModelCategory(it.model) !== state.filter) return false;
+          if (hasChecked) {
+            return checkedSet.has(it.model);
+          }
+          if (q) {
+            return it.model.includes(q);
+          }
+          return true;
+        });
+
+        list.sort((a, b) => {
+          const rankA = getCategoryRank(a);
+          const rankB = getCategoryRank(b);
+          if (rankA !== rankB) return rankA - rankB;
+
+          const priceA = getMinPriceForSort(a);
+          const priceB = getMinPriceForSort(b);
+          if (priceA !== priceB) return priceA - priceB;
+          return a.model.localeCompare(b.model);
+        });
+        return list;
+      }
+
+      function buildNppCopyText(item, nppType) {
+        const isSn = nppType === 'sn';
+        if (window.__hideVh && !isSn) return '';
+        const basePrice = isSn ? item.sn : item.vh;
+        const buyBonus = item.buyBonus;
+        const sellBonus = item.sellBonus;
+        const finalPrice = calcFinalPrice(basePrice, buyBonus, sellBonus);
+        const nppLabel = isSn ? 'SN' : 'VH';
+        const nppBadge = isSn ? '🟦' : '🟩';
+        return [
+          `📦 Model: ${item.model} ${nppBadge}`,
+          `💳 Giá thanh toán ${nppLabel}: ${formatPlainNum(basePrice)}`,
+          `🎁 Thưởng mua vào: ${fmtBonusNum(buyBonus, '0')}`,
+          `🏷️ Thưởng bán ra: ${fmtBonusNum(sellBonus, '0')}`,
+          `💰 Giá cuối: ${fmtBonusNum(finalPrice, '0')}`
+        ].join('\n');
+      }
+
+      function buildAllSelectedText(items, nppType) {
+        if (window.__hideVh && nppType === 'vh') return '';
+        const nppLabel = nppType === 'vh' ? 'VH' : 'SN';
+        const nppBadge = nppType === 'vh' ? '🟩' : '🟦';
+        const header = `📋 BẢNG GIÁ SAMSUNG (${nppLabel}) ${nppBadge} - ${items.length} MODEL`;
+        const blocks = items.map((it) => buildNppCopyText(it, nppType));
+        return `${header}\n\n${blocks.join('\n\n')}`;
+      }
+
+      function copyTextToClipboard(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        }
+        return Promise.resolve(fallbackCopy(text));
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function getUploadedImageForModel(model) {
+        const key = normModel(model);
+        if (!key) return '';
+        if (state.data.productImages && state.data.productImages[key]) {
+          return state.data.productImages[key];
+        }
+        return uploadedImageMemory[key] || '';
+      }
+
+      function dataUrlToFile(dataUrl, fileName) {
+        try {
+          const parts = dataUrl.split(',');
+          if (parts.length < 2) return null;
+          const mimeMatch = parts[0].match(/:(.*?);/);
+          const mime = mimeMatch ? mimeMatch[1] : 'image/png';
+          const ext = mime.split('/')[1] || 'png';
+          const binary = atob(parts[1]);
+          const len = binary.length;
+          const bytes = new Uint8Array(len);
+          for (let i = 0; i < len; i++) {
+            bytes[i] = binary.charCodeAt(i);
+          }
+          return new File([bytes], `${fileName}.${ext}`, { type: mime });
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function getActiveDetailItem(list) {
+        const sourceList = Array.isArray(state.data && state.data.items) ? state.data.items : [];
+        if (state.selectedModel) {
+          const cleanSelected = normModel(state.selectedModel);
+          const matchedInList = Array.isArray(list) ? list.find((it) => normModel(it.model) === cleanSelected) : null;
+          if (matchedInList) return matchedInList;
+          const matchedInAll = sourceList.find((it) => normModel(it.model) === cleanSelected);
+          if (matchedInAll) return matchedInAll;
+        }
+        const hasSearchOrChecked = Boolean(String(state.query || '').trim()) || (Array.isArray(state.checkedModels) && state.checkedModels.length > 0);
+        if (!hasSearchOrChecked) return null;
+        return Array.isArray(list) && list.length ? list[0] : null;
+      }
+
+      function getTargetModelsForBulkShare(list) {
+        const checkedSet = new Set((state.checkedModels || []).map(normModel).filter(Boolean));
+        if (checkedSet.size > 0) {
+          const ordered = [];
+          (state.checkedModels || []).map(normModel).forEach((code) => {
+            const found = state.data.items.find((it) => it.model === code);
+            if (found && !ordered.some((x) => x.model === found.model)) {
+              ordered.push(found);
+            }
+          });
+          return ordered;
+        }
+        if (Array.isArray(list) && list.length > 0) {
+          return list;
+        }
+        const active = getActiveDetailItem(list);
+        return active ? [active] : [];
+      }
+
+      function renderMultiSelectedShareBar(list) {
+        if (!els.multiSelectedShareBar) return;
+        const targets = getTargetModelsForBulkShare(list);
+        const hasChecked = Array.isArray(state.checkedModels) && state.checkedModels.length > 0;
+        const hasQuery = Boolean(String(state.query || '').trim());
+        const showBar = hasChecked || targets.length > 1 || (hasQuery && targets.length > 1);
+
+        els.multiSelectedShareBar.classList.toggle('hidden', !showBar);
+        els.multiSelectedShareBar.classList.toggle('flex', showBar);
+        if (els.selectedShareCount) {
+          els.selectedShareCount.textContent = String(targets.length);
+        }
+      }
+
+      function setDetailBlocksVisible(visible) {
+        const detailBox = (els && els.searchDetailTwoCols) || document.getElementById('searchDetailTwoCols');
+        const imageBox = (els && els.productImagePreviewBox) || document.getElementById('productImagePreviewBox');
+        if (detailBox) {
+          detailBox.classList.toggle('hidden', !visible);
+          detailBox.style.setProperty('display', visible ? 'block' : 'none', 'important');
+        }
+        if (imageBox) {
+          imageBox.classList.toggle('hidden', !visible);
+          imageBox.style.setProperty('display', visible ? 'block' : 'none', 'important');
+        }
+      }
+
+      function renderProductImagePreview(item) {
+        if (!els.detailProductImage || !els.detailProductCategory || !els.detailProductImageTitle || !els.detailProductImageDesc || !els.removeProductImageBtn) {
+          return;
+        }
+        if (!item) {
+          els.detailProductImage.src = 'data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27320%27 height=%27240%27%3E%3Crect width=%27320%27 height=%27240%27 fill=%27%23f1f5f9%27/%3E%3Ctext x=%27160%27 y=%27125%27 font-family=%27sans-serif%27 font-size=%2722%27 fill=%27%23334155%27 text-anchor=%27middle%27%3ESamsung%3C/text%3E%3C/svg%3E';
+          els.detailProductImage.alt = 'Chưa có Model phù hợp';
+          els.detailProductCategory.textContent = 'Phân loại';
+          els.detailProductImageTitle.textContent = '—';
+          els.detailProductImageDesc.textContent = 'Không có Model nào khớp với bộ lọc hiện tại.';
+          els.removeProductImageBtn.classList.add('hidden');
+          return;
+        }
+
+        const cat = getModelCategory(item.model);
+        const uploadedSrc = getUploadedImageForModel(item.model);
+        els.detailProductCategory.textContent = cat;
+        els.detailProductImageTitle.textContent = `${item.model} · ${cat}`;
+
+        if (uploadedSrc) {
+          els.detailProductImage.src = uploadedSrc;
+          els.detailProductImage.alt = `Hình ảnh sản phẩm ${item.model}`;
+          els.detailProductImageDesc.textContent = `Đã tải ảnh sản phẩm cho ${item.model}. Khi bấm Chia sẻ, ảnh này sẽ được đính kèm bên dưới.`;
+          els.removeProductImageBtn.classList.remove('hidden');
+        } else {
+          els.detailProductImage.src = `data:image/svg+xml;utf8,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='320' height='240'><rect width='320' height='240' fill='#f1f5f9'/><text x='160' y='125' font-family='sans-serif' font-size='22' fill='#334155' text-anchor='middle'>"+cat.replace(/[<>&]/g,'')+"</text></svg>")}`;
+          els.detailProductImage.alt = `Chưa tải ảnh cho ${item.model}`;
+          els.detailProductImageDesc.textContent = `Chưa có ảnh tải lên cho ${item.model}. Bấm "Tải ảnh lên" để chọn ảnh từ thiết bị.`;
+          els.removeProductImageBtn.classList.add('hidden');
+        }
+      }
+
+      function renderSearchDetailTwoCols(list) {
+        const hasChecked = Array.isArray(state.checkedModels) && state.checkedModels.length > 0;
+        const hasSearchOrSelection = Boolean(String(state.query || '').trim()) || Boolean(state.selectedModel) || hasChecked;
+        const item = getActiveDetailItem(list);
+
+        if (!hasSearchOrSelection || !item) {
+          setDetailBlocksVisible(false);
+          if (els.multiSelectedShareBar) {
+            els.multiSelectedShareBar.classList.add('hidden');
+            els.multiSelectedShareBar.classList.remove('flex');
+          }
+          if (els.detailModelSubtitle) els.detailModelSubtitle.textContent = 'Nhập từ khóa Model để xem chi tiết';
+          if (els.detailActiveModelBadge) els.detailActiveModelBadge.textContent = '—';
+          if (els.detailSnTitle) els.detailSnTitle.textContent = 'SN';
+          if (els.detailVhTitle) els.detailVhTitle.textContent = 'VH';
+          [
+            els.detailSnPrice, els.detailSnBuyBonus, els.detailSnSellBonus, els.detailSnFinalPrice,
+            els.detailVhPrice, els.detailVhBuyBonus, els.detailVhSellBonus, els.detailVhFinalPrice
+          ].forEach((el) => { if (el) el.textContent = '—'; });
+          renderProductImagePreview(null);
+          return;
+        }
+
+        setDetailBlocksVisible(true);
+        renderMultiSelectedShareBar(list);
+        state.selectedModel = item.model;
+        if (els.detailActiveModelBadge) els.detailActiveModelBadge.textContent = item.model;
+        if (els.detailModelSubtitle) els.detailModelSubtitle.textContent = `Đang xem chi tiết Model ${item.model} (tính theo 1.000đ)`;
+
+        if (els.detailSnTitle) els.detailSnTitle.textContent = `${item.model} · SN`;
+        if (els.detailSnPrice) els.detailSnPrice.textContent = fmtNum(item.sn);
+        if (els.detailSnBuyBonus) els.detailSnBuyBonus.textContent = fmtBonusNum(item.buyBonus);
+        if (els.detailSnSellBonus) els.detailSnSellBonus.textContent = fmtBonusNum(item.sellBonus);
+        if (els.detailSnFinalPrice) els.detailSnFinalPrice.textContent = fmtBonusNum(calcFinalPrice(item.sn, item.buyBonus, item.sellBonus));
+
+        if (els.detailVhTitle) els.detailVhTitle.textContent = `${item.model} · VH`;
+        if (els.detailVhPrice) els.detailVhPrice.textContent = fmtNum(item.vh);
+        if (els.detailVhBuyBonus) els.detailVhBuyBonus.textContent = fmtBonusNum(item.buyBonus);
+        if (els.detailVhSellBonus) els.detailVhSellBonus.textContent = fmtBonusNum(item.sellBonus);
+        if (els.detailVhFinalPrice) els.detailVhFinalPrice.textContent = fmtBonusNum(calcFinalPrice(item.vh, item.buyBonus, item.sellBonus));
+
+        renderProductImagePreview(item);
+      }
+
+      function renderSearchDropdown() {
+        if (!els.searchDropdown) return;
+        const q = normModel(state.query);
+        const checkedSet = new Set((state.checkedModels || []).map(normModel).filter(Boolean));
+
+        if (!q && checkedSet.size === 0) {
+          els.searchDropdown.classList.add('hidden');
+          els.searchDropdown.innerHTML = '';
+          return;
+        }
+
+        const matches = ((state.data && state.data.items) || [])
+          .filter(hasAnyPrice)
+          .filter((it) => {
+            if (state.filter !== 'all' && getModelCategory(it.model) !== state.filter) return false;
+            if (checkedSet.has(it.model)) return true;
+            if (q) return it.model.includes(q);
+            return false;
+          })
+          .sort((a, b) => {
+            const aChecked = checkedSet.has(a.model) ? 0 : 1;
+            const bChecked = checkedSet.has(b.model) ? 0 : 1;
+            if (aChecked !== bChecked) return aChecked - bChecked;
+            return a.model.localeCompare(b.model);
+          })
+          .slice(0, 15);
+
+        const headerBarHtml = `
+          <div class="px-3.5 py-2 bg-slate-50/95 flex items-center justify-between gap-2 text-[11px] sticky top-0 z-10 border-b border-slate-100">
+            <span class="font-semibold text-slate-600">
+              Đã tích chọn: <strong class="text-indigo-700">${checkedSet.size}</strong> sản phẩm
+            </span>
+            <div class="flex items-center gap-2">
+              ${checkedSet.size > 0 ? '<button type="button" data-clear-checked="1" class="px-2 py-0.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold cursor-pointer transition">Bỏ chọn tất cả</button>' : ''}
+              <button type="button" data-close-dropdown="1" class="px-2 py-0.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold cursor-pointer transition">Xong</button>
+            </div>
+          </div>
+        `;
+
+        if (!matches.length) {
+          els.searchDropdown.innerHTML = `${headerBarHtml}<div class="px-4 py-3 text-xs text-slate-500">Không tìm thấy Model chứa "<span class="font-bold text-slate-700">${escapeHtml(q)}</span>"</div>`;
+          els.searchDropdown.classList.remove('hidden');
+          return;
+        }
+
+        const rowsHtml = matches.map((it) => {
+          const isChecked = checkedSet.has(it.model);
+          const snText = it.sn !== null ? `SN: ${fmtNum(it.sn)}` : 'SN: —';
+          const vhText = it.vh !== null ? `VH: ${fmtNum(it.vh)}` : 'VH: —';
+          return `
+            <div class="px-3.5 py-2.5 hover:bg-indigo-50/70 flex items-center justify-between gap-2.5 transition ${isChecked ? 'bg-indigo-50/60' : ''}">
+              <div class="flex items-center gap-2.5 flex-1 min-w-0">
+                <input
+                  type="checkbox"
+                  data-toggle-model="${escapeHtml(it.model)}"
+                  title="Tích chọn để chọn nhiều sản phẩm"
+                  aria-label="Tích chọn ${escapeHtml(it.model)}"
+                  ${isChecked ? 'checked' : ''}
+                  class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer shrink-0"
+                />
+                <button
+                  type="button"
+                  data-pick-model="${escapeHtml(it.model)}"
+                  class="model-code text-xs sm:text-sm text-slate-900 hover:text-indigo-700 truncate text-left flex-1 min-w-0 cursor-pointer"
+                >${escapeHtml(it.model)}</button>
+              </div>
+              <button type="button" data-pick-model="${escapeHtml(it.model)}" class="text-[11px] font-semibold text-slate-500 hover:text-indigo-700 tabular-nums shrink-0 cursor-pointer">
+                ${snText}${window.__hideVh ? '' : ' · ' + vhText}
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        els.searchDropdown.innerHTML = `${headerBarHtml}${rowsHtml}`;
+        els.searchDropdown.classList.remove('hidden');
+      }
+
+      function renderTable() {
+        updateClearBtnVisibility();
+
+        const hasQuery = Boolean(state.query.trim()) || (Array.isArray(state.checkedModels) && state.checkedModels.length > 0) || Boolean(state.selectedModel);
+        const list = getFilteredList();
+        renderSearchDetailTwoCols(list);
+
+        if (!els.tableBody || !els.emptyBox) return;
+        if (!list.length) {
+          els.tableBody.innerHTML = '';
+          if (hasQuery || state.filter !== 'all') {
+            els.emptyBox.classList.remove('hidden');
+          } else {
+            els.emptyBox.classList.add('hidden');
+          }
+          return;
+        }
+        els.emptyBox.classList.add('hidden');
+
+        els.tableBody.innerHTML = list.map((it) => {
+          const isSelected = it.model === state.selectedModel;
+          const buyFinal = calcFinalPrice(it.buyBonus, 0, 0);
+          const sellFinal = calcFinalPrice(it.sellBonus, 0, 0);
+          return `
+            <tr data-row-model="${escapeHtml(it.model)}" class="transition cursor-pointer ${isSelected ? 'bg-indigo-50/80' : 'hover:bg-slate-50/90'}">
+              <td title="${escapeHtml(it.model)}" class="model-code py-2.5 sm:py-3 pl-2.5 sm:pl-4 pr-1 sm:pr-2 text-[11px] sm:text-xs text-slate-900 whitespace-nowrap overflow-hidden text-ellipsis leading-snug border-r border-slate-200/70">${escapeHtml(it.model)}</td>
+              <td class="py-2.5 sm:py-3 px-1 sm:px-1.5 text-right text-[11px] sm:text-xs font-bold whitespace-nowrap leading-snug border-r border-slate-200/70 ${it.sn !== null ? 'text-blue-700' : 'text-slate-400'}">${fmtNum(it.sn)}</td>
+              <td class="py-2.5 sm:py-3 px-1 sm:px-1.5 text-right text-[11px] sm:text-xs font-semibold whitespace-nowrap leading-snug border-r border-slate-200/70 ${buyFinal !== null ? 'text-amber-700' : 'text-slate-400'}">${fmtBonusNum(buyFinal)}</td>
+              <td class="py-2.5 sm:py-3 pl-1 sm:pl-1.5 pr-2.5 sm:pr-4 text-right text-[11px] sm:text-xs font-semibold whitespace-nowrap leading-snug ${sellFinal !== null ? 'text-pink-700' : 'text-slate-400'}">${fmtBonusNum(sellFinal)}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      async function syncRemoteFromUrl(isSilent) {
+        const targetUrl = normalizeRemoteUrl(syncConfig.url || DEFAULT_CSV_URL);
+        if (!targetUrl) return false;
+        try {
+          const res = await fetch(appendCacheBuster(targetUrl), { cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const text = await res.text();
+          let a1Title = '';
+          let a2Updated = '';
+          const nextItems = [];
+          const trimmed = text.trim();
+
+          if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
+            const parsedJson = JSON.parse(trimmed);
+            const rawList = Array.isArray(parsedJson)
+              ? parsedJson
+              : (Array.isArray(parsedJson.items) ? parsedJson.items : (Array.isArray(parsedJson.rows) ? parsedJson.rows : []));
+            if (!Array.isArray(parsedJson) && typeof parsedJson.a1Title === 'string') {
+              a1Title = parsedJson.a1Title.trim();
+            }
+            if (!Array.isArray(parsedJson) && typeof parsedJson.a2Updated === 'string') {
+              a2Updated = parsedJson.a2Updated.trim();
+            }
+            rawList.forEach((r) => {
+              const model = normModel(r.model || r.Model || r['Mã model'] || r['Model code']);
+              if (!model) return;
+              nextItems.push({
+                model,
+                sn: parseNum(r.sn !== undefined ? r.sn : (r.SN !== undefined ? r.SN : r['Giá SN'])),
+                vh: parseNum(r.vh !== undefined ? r.vh : (r.VH !== undefined ? r.VH : r['Giá VH'])),
+                buyBonus: parseBonusNum(pickBuyBonusValue(r)),
+                sellBonus: parseBonusNum(pickSellBonusValue(r))
+              });
+            });
+          } else {
+            const rows = parseCsvRows(text);
+            if (!rows.length) throw new Error('CSV bảng giá rỗng.');
+
+            const rawA1 = rows[0] && rows[0][0] !== undefined ? String(rows[0][0] || '').trim() : '';
+            const rawA2 = rows[1] && rows[1][0] !== undefined ? String(rows[1][0] || '').trim() : '';
+            if (rawA1 && !/^(model|mã model|model code)$/i.test(rawA1)) {
+              a1Title = rawA1;
+            }
+            if (rawA2 && !/^(model|mã model|model code)$/i.test(rawA2)) {
+              a2Updated = rawA2;
+            }
+
+            const headerRow = rows[0].map((c) => String(c || '').trim().toLowerCase());
+            const hasHeader = headerRow.some((h) =>
+              h.includes('model') || h === 'sn' || h === 'vh' || h === 'st' || h === 'so' || h.includes('buy') || h.includes('sell') || h.includes('mua') || h.includes('bán')
+            );
+
+            const findIdx = (keys, fallback) => {
+              if (!hasHeader) return fallback;
+              const idx = headerRow.findIndex((h) => keys.some((k) => h === k || h.includes(k)));
+              return idx !== -1 ? idx : fallback;
+            };
+
+            const modelIdx = findIdx(['model', 'mã model', 'model code'], 0);
+            const snIdx = findIdx(['sn', 'giá sn', 'npp sn'], 1);
+            const vhIdx = findIdx(['vh', 'giá vh', 'npp vh'], 2);
+            const buyIdx = findIdx(['stbonus', 'st_bonus', 'st bonus', 'st', 'buybonus', 'buy bonus', 'mua vào', 'thưởng mua'], 3);
+            const sellIdx = findIdx(['sobonus', 'so_bonus', 'so bonus', 'so', 'sellbonus', 'sell bonus', 'bán ra', 'thưởng bán'], 4);
+
+            const startIdx = hasHeader ? 1 : 0;
+            for (let i = startIdx; i < rows.length; i++) {
+              const r = rows[i];
+              if (!Array.isArray(r)) continue;
+              const model = normModel(r[modelIdx]);
+              if (!model) continue;
+              nextItems.push({
+                model,
+                sn: parseNum(r[snIdx]),
+                vh: parseNum(r[vhIdx]),
+                buyBonus: parseBonusNum(r[buyIdx]),
+                sellBonus: parseBonusNum(r[sellIdx])
+              });
+            }
+          }
+
+          if (!nextItems.length) throw new Error('Không có dòng Model hợp lệ.');
+
+          const nowStamp = formatNowStamp();
+          state.data = sanitizeData({
+            a1Title,
+            a2Updated,
+            lastUpdated: {
+              sn: nowStamp,
+              vh: nowStamp,
+              st: nowStamp,
+              so: nowStamp,
+              buyBonus: nowStamp,
+              sellBonus: nowStamp
+            },
+            productImages: state.data.productImages,
+            items: nextItems
+          }, state.data.productImages);
+          saveData(state.data);
+
+          syncConfig = {
+            ...syncConfig,
+            lastSyncTime: nowStamp,
+            lastSyncCount: nextItems.length
+          };
+          saveSyncConfig(syncConfig);
+
+          renderHeaderTitle();
+          renderStats();
+          renderTable();
+          if (!isSilent) {
+            showToast(`Đã cập nhật ${nextItems.length} model từ sheet Gia.`, 'success');
+          }
+          return true;
+        } catch (err) {
+          if (!state.data || !Array.isArray(state.data.items) || !state.data.items.length) {
+            state.data = getDefaultData();
+            saveData(state.data);
+            renderHeaderTitle();
+            renderStats();
+            renderTable();
+          }
+          if (!isSilent) {
+            showToast(`Không thể đồng bộ sheet Gia: ${(err && err.message) || 'Lỗi kết nối'}`, 'error');
+          }
+          return false;
+        }
+      }
+
+      async function syncDealersFromUrl(isSilent) {
+        const subTargetUrl = normalizeRemoteUrl(syncConfig.subUrl || DEFAULT_SUB_CSV_URL);
+        if (!subTargetUrl) {
+          if (!isSilent) showToast('Chưa cấu hình URL sheet SUB.', 'error');
+          return false;
+        }
+
+        const fetchAttempts = [
+          () => fetch(appendCacheBuster(subTargetUrl), { cache: 'no-store' }),
+          () => fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(appendCacheBuster(subTargetUrl))}`),
+          () => fetch(`https://corsproxy.io/?${encodeURIComponent(appendCacheBuster(subTargetUrl))}`)
+        ];
+
+        let text = '';
+        let fetchedOk = false;
+
+        for (const runFetch of fetchAttempts) {
+          try {
+            const res = await runFetch();
+            if (res && res.ok) {
+              const txt = await res.text();
+              if (txt && !/^\s*<!doctype html|<html[\s>]/i.test(txt)) {
+                text = txt;
+                fetchedOk = true;
+                break;
+              }
+            }
+          } catch (e) {}
+        }
+
+        try {
+          if (!fetchedOk || !text) throw new Error('Không thể tải file CSV từ liên kết SUB.');
+
+          const parsedDealers = parseDealersFromCsvText(text);
+          if (!parsedDealers.length) {
+            throw new Error('Sheet SUB không có dòng đại lý hợp lệ.');
+          }
+
+          state.dealers = parsedDealers;
+          state.dealerPage = 1;
+          if (state.selectedDealerKey && !parsedDealers.some((d) => d.key === state.selectedDealerKey)) {
+            state.selectedDealerKey = '';
+          }
+          saveDealersData(parsedDealers);
+
+          renderDealersView();
+          if (!isSilent) {
+            showToast(`Đã tự động cập nhật ${parsedDealers.length} đại lý từ sheet SUB.`, 'success');
+          }
+          return true;
+        } catch (err) {
+          const cached = loadDealersData();
+          state.dealers = cached.length ? cached : sanitizeDealers(DEFAULT_DEALERS);
+          renderDealersView();
+          if (!isSilent) {
+            showToast('Đang hiển thị danh sách đại lý sẵn có.', 'info');
+          }
+          return false;
+        }
+      }
+
+      async function syncAllData(isSilent) {
+        syncConfig.url = normalizeRemoteUrl(deriveCompanionSheetUrl(syncConfig.url || syncConfig.subUrl, 'gia'));
+        syncConfig.subUrl = normalizeRemoteUrl(deriveCompanionSheetUrl(syncConfig.subUrl || syncConfig.url, 'sub'));
+        syncConfig.stUrl = normalizeRemoteUrl(syncConfig.stUrl || DEFAULT_ST_CSV_URL);
+        syncConfig.soUrl = normalizeRemoteUrl(syncConfig.soUrl || DEFAULT_SO_CSV_URL);
+        saveSyncConfig(syncConfig);
+        await Promise.all([
+          syncRemoteFromUrl(isSilent),
+          syncDealersFromUrl(isSilent),
+          syncStFromUrl(isSilent),
+          syncSoFromUrl(isSilent)
+        ]);
+      }
+
+      function startAutoSyncTimer() {
+        if (autoSyncTimerId) {
+          clearInterval(autoSyncTimerId);
+          autoSyncTimerId = null;
+        }
+        const mins = Number(syncConfig.intervalMinutes || 30);
+        if (mins > 0 && (syncConfig.url || syncConfig.subUrl)) {
+          autoSyncTimerId = setInterval(() => {
+            syncAllData(true);
+          }, mins * 60 * 1000);
+        }
+      }
+
+      function handleCopyNpp(nppType) {
+        const list = getFilteredList();
+        const item = getActiveDetailItem(list);
+        if (!item) {
+          showToast('Không có Model nào để copy.', 'error');
+          return;
+        }
+        const text = buildNppCopyText(item, nppType);
+        copyTextToClipboard(text);
+        showToast(`Đã copy thông tin ${item.model} (${nppType.toUpperCase()}).`, 'success');
+      }
+
+      async function handleShareNpp(nppType) {
+        const list = getFilteredList();
+        const item = getActiveDetailItem(list);
+        if (!item) {
+          showToast('Không có Model nào để chia sẻ.', 'error');
+          return;
+        }
+        const text = buildNppCopyText(item, nppType);
+        const uploadedSrc = getUploadedImageForModel(item.model);
+        const sharePayload = {
+          title: `${item.model} (${nppType.toUpperCase()})`,
+          text
+        };
+
+        if (uploadedSrc && typeof File !== 'undefined') {
+          const imgFile = dataUrlToFile(uploadedSrc, `${item.model.replace(/[^A-Za-z0-9_-]/g, '_')}_${nppType}`);
+          if (imgFile && navigator.canShare && navigator.canShare({ files: [imgFile] })) {
+            sharePayload.files = [imgFile];
+          }
+        }
+
+        if (navigator.share && typeof navigator.share === 'function') {
+          try {
+            await navigator.share(sharePayload);
+            showToast(`Đã chia sẻ ${item.model} (${nppType.toUpperCase()}).`, 'success');
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+
+        copyTextToClipboard(text);
+        showToast('Đã sao chép nội dung vào bộ nhớ tạm.', 'info');
+      }
+
+      async function handleShareAllSelected(nppType) {
+        const list = getFilteredList();
+        const targets = getTargetModelsForBulkShare(list);
+        if (!targets.length) {
+          showToast('Chưa có model nào được chọn để chia sẻ.', 'error');
+          return;
+        }
+        const text = buildAllSelectedText(targets, nppType);
+        if (navigator.share && typeof navigator.share === 'function') {
+          try {
+            await navigator.share({
+              title: `Giá Samsung (${nppType.toUpperCase()}) - ${targets.length} model`,
+              text
+            });
+            showToast(`Đã chia sẻ ${targets.length} model (${nppType.toUpperCase()}).`, 'success');
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+
+        copyTextToClipboard(text);
+        showToast('Đã sao chép toàn bộ nội dung vào bộ nhớ tạm.', 'info');
+      }
+
+      function clearSearchQuery() {
+        if (state.activeTab === 'dealers') {
+          if (els.searchInput) els.searchInput.value = '';
+          state.dealerQuery = '';
+          state.dealerPage = 1;
+          renderDealersView();
+          return;
+        }
+        if (state.activeTab === 'st') {
+          if (els.searchInput) els.searchInput.value = '';
+          state.stQuery = '';
+          renderStView();
+          return;
+        }
+        if (state.activeTab === 'so') {
+          if (els.searchInput) els.searchInput.value = '';
+          state.soQuery = '';
+          renderSoView();
+          return;
+        }
+        if (els.searchInput) els.searchInput.value = '';
+        state.query = '';
+        state.selectedModel = '';
+        state.checkedModels = [];
+        if (els.searchDropdown) els.searchDropdown.classList.add('hidden');
+        renderTable();
+      }
+
+      if (els.toastClose) els.toastClose.addEventListener('click', hideToast);
+      if (els.bottomTabSearch) els.bottomTabSearch.addEventListener('click', () => switchMainTab('search'));
+      if (els.bottomTabDealers) els.bottomTabDealers.addEventListener('click', () => switchMainTab('dealers'));
+      if (els.bottomTabSt) els.bottomTabSt.addEventListener('click', () => switchMainTab('st'));
+      if (els.bottomTabSo) els.bottomTabSo.addEventListener('click', () => switchMainTab('so'));
+
+      if (els.stRepFilterGroup) {
+        els.stRepFilterGroup.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-st-rep]');
+          if (!btn) return;
+          state.stRepFilter = btn.getAttribute('data-st-rep') || 'all';
+          renderStView();
+        });
+      }
+
+      if (els.soRepFilterGroup) {
+        els.soRepFilterGroup.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-so-rep]');
+          if (!btn) return;
+          state.soRepFilter = btn.getAttribute('data-so-rep') || 'all';
+          renderSoView();
+        });
+      }
+
+      if (els.searchForm) {
+        els.searchForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (state.activeTab === 'dealers') {
+            state.dealerQuery = els.searchInput.value;
+            state.dealerPage = 1;
+            renderDealersView();
+            return;
+          }
+          if (state.activeTab === 'st') {
+            state.stQuery = els.searchInput.value;
+            renderStView();
+            return;
+          }
+          if (state.activeTab === 'so') {
+            state.soQuery = els.searchInput.value;
+            renderSoView();
+            return;
+          }
+          state.query = els.searchInput.value;
+          state.checkedModels = [];
+          const list = getFilteredList();
+          state.selectedModel = list.length ? list[0].model : '';
+          if (els.searchDropdown) els.searchDropdown.classList.add('hidden');
+          renderTable();
+        });
+      }
+
+      if (els.searchInput) {
+        els.searchInput.addEventListener('input', () => {
+          if (state.activeTab === 'dealers') {
+            state.dealerQuery = els.searchInput.value;
+            state.dealerPage = 1;
+            renderDealersView();
+            return;
+          }
+          if (state.activeTab === 'st') {
+            state.stQuery = els.searchInput.value;
+            renderStView();
+            return;
+          }
+          if (state.activeTab === 'so') {
+            state.soQuery = els.searchInput.value;
+            renderSoView();
+            return;
+          }
+          state.query = els.searchInput.value;
+          if (!state.query.trim() && (!state.checkedModels || !state.checkedModels.length)) {
+            state.selectedModel = '';
+          }
+          renderSearchDropdown();
+          renderTable();
+        });
+
+        els.searchInput.addEventListener('focus', () => {
+          if (state.activeTab !== 'search') return;
+          if (state.query.trim() || (state.checkedModels && state.checkedModels.length > 0)) {
+            renderSearchDropdown();
+          }
+        });
+      }
+
+      if (els.clearBtnDesktop) {
+        els.clearBtnDesktop.addEventListener('click', clearSearchQuery);
+      }
+
+      if (els.searchDropdown) {
+        els.searchDropdown.addEventListener('change', (e) => {
+          const cb = e.target.closest('input[type="checkbox"][data-toggle-model]');
+          if (!cb) return;
+          const m = normModel(cb.getAttribute('data-toggle-model'));
+          if (!m) return;
+          const current = Array.isArray(state.checkedModels) ? [...state.checkedModels] : [];
+          const idx = current.indexOf(m);
+          if (cb.checked && idx === -1) {
+            current.push(m);
+            state.selectedModel = m;
+          } else if (!cb.checked && idx !== -1) {
+            current.splice(idx, 1);
+            if (state.selectedModel === m) {
+              state.selectedModel = current.length ? current[0] : '';
+            }
+          }
+          state.checkedModels = current;
+          renderSearchDropdown();
+          renderTable();
+        });
+
+        els.searchDropdown.addEventListener('click', (e) => {
+          if (e.target.closest('input[type="checkbox"][data-toggle-model]')) return;
+
+          if (e.target.closest('[data-clear-checked]')) {
+            state.checkedModels = [];
+            if (!state.query.trim()) {
+              state.selectedModel = '';
+            }
+            renderSearchDropdown();
+            renderTable();
+            return;
+          }
+
+          if (e.target.closest('[data-close-dropdown]')) {
+            els.searchDropdown.classList.add('hidden');
+            return;
+          }
+
+          const btn = e.target.closest('[data-pick-model]');
+          if (!btn) return;
+          const m = normModel(btn.getAttribute('data-pick-model'));
+          els.searchInput.value = m;
+          state.query = m;
+          state.selectedModel = m;
+          if (Array.isArray(state.checkedModels) && state.checkedModels.length > 0 && !state.checkedModels.includes(m)) {
+            state.checkedModels = [...state.checkedModels, m];
+          }
+          els.searchDropdown.classList.add('hidden');
+          renderTable();
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        if (!els.searchDropdown || !els.searchInput) return;
+        if (!els.searchDropdown.contains(e.target) && e.target !== els.searchInput) {
+          els.searchDropdown.classList.add('hidden');
+        }
+      });
+
+      if (els.filterGroup) {
+        els.filterGroup.addEventListener('click', (e) => {
+          const btn = e.target.closest('.filter-chip');
+          if (!btn) return;
+          state.filter = btn.getAttribute('data-filter') || 'all';
+          els.filterGroup.querySelectorAll('.filter-chip').forEach((chip) => {
+            const active = chip === btn;
+            chip.className = active
+              ? 'filter-chip px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white shadow-xs cursor-pointer shrink-0'
+              : 'filter-chip px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200/80 cursor-pointer transition shrink-0';
+          });
+          renderTable();
+        });
+      }
+
+      if (els.showAllBtn) {
+        els.showAllBtn.addEventListener('click', () => {
+          state.query = '';
+          state.filter = 'all';
+          state.selectedModel = '';
+          state.checkedModels = [];
+          els.searchInput.value = '';
+          els.filterGroup.querySelectorAll('.filter-chip').forEach((chip) => {
+            const active = chip.getAttribute('data-filter') === 'all';
+            chip.className = active
+              ? 'filter-chip px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white shadow-xs cursor-pointer shrink-0'
+              : 'filter-chip px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200/80 cursor-pointer transition shrink-0';
+          });
+          renderTable();
+        });
+      }
+
+      if (els.tableBody) {
+        els.tableBody.addEventListener('click', (e) => {
+          const row = e.target.closest('[data-row-model]');
+          if (!row) return;
+          const m = normModel(row.getAttribute('data-row-model'));
+          state.selectedModel = m;
+          renderTable();
+          if (els.searchDetailTwoCols) {
+            els.searchDetailTwoCols.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+      }
+
+      if (els.dealerTableBody) {
+        els.dealerTableBody.addEventListener('click', (e) => {
+          const copyBtn = e.target.closest('[data-copy-dealer-key]');
+          if (copyBtn) {
+            e.stopPropagation();
+            const copyKey = copyBtn.getAttribute('data-copy-dealer-key') || '';
+            const targetDealer = (state.dealers || []).find((d) => d.key === copyKey);
+            if (!targetDealer) return;
+            const textToCopy = buildDealerMcsChannelText(targetDealer);
+            if (!textToCopy) {
+              showToast('Đại lý này chưa có thông tin để copy.', 'error');
+              return;
+            }
+            copyTextToClipboard(textToCopy);
+            showToast(`Đã copy: ${textToCopy}`, 'success');
+            return;
+          }
+
+          const row = e.target.closest('[data-dealer-key]');
+          if (!row) return;
+          const clickedKey = row.getAttribute('data-dealer-key') || '';
+          state.selectedDealerKey = state.selectedDealerKey === clickedKey ? '' : clickedKey;
+          renderDealersView();
+          if (state.selectedDealerKey && els.dealerDetailCard) {
+            els.dealerDetailCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+      }
+
+      if (els.dealerPrevPageBtn) {
+        els.dealerPrevPageBtn.addEventListener('click', () => {
+          if (state.dealerPage > 1) {
+            state.dealerPage--;
+            renderDealersView();
+          }
+        });
+      }
+
+      if (els.dealerNextPageBtn) {
+        els.dealerNextPageBtn.addEventListener('click', () => {
+          const totalPages = Math.max(1, Math.ceil(getFilteredDealers().length / DEALERS_PER_PAGE));
+          if (state.dealerPage < totalPages) {
+            state.dealerPage++;
+            renderDealersView();
+          }
+        });
+      }
+
+      if (els.copySnBtn) els.copySnBtn.addEventListener('click', () => handleCopyNpp('sn'));
+      if (els.shareSnBtn) els.shareSnBtn.addEventListener('click', () => handleShareNpp('sn'));
+      if (els.copyVhBtn) els.copyVhBtn.addEventListener('click', () => handleCopyNpp('vh'));
+      if (els.shareVhBtn) els.shareVhBtn.addEventListener('click', () => handleShareNpp('vh'));
+
+      if (els.shareAllSelectedSnBtn) {
+        els.shareAllSelectedSnBtn.addEventListener('click', () => handleShareAllSelected('sn'));
+      }
+      if (els.shareAllSelectedVhBtn) {
+        els.shareAllSelectedVhBtn.addEventListener('click', () => handleShareAllSelected('vh'));
+      }
+
+      if (els.uploadProductImageInput) {
+        els.uploadProductImageInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const list = getFilteredList();
+          const item = getActiveDetailItem(list);
+          if (!item) {
+            showToast('Vui lòng chọn một Model trước khi tải ảnh lên.', 'error');
+            els.uploadProductImageInput.value = '';
+            return;
+          }
+          if (!file.type.startsWith('image/')) {
+            showToast('Vui lòng chọn tệp hình ảnh hợp lệ (JPG, PNG, WEBP...).', 'error');
+            els.uploadProductImageInput.value = '';
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = () => {
+            const resultDataUrl = typeof reader.result === 'string' ? reader.result : '';
+            if (!resultDataUrl) return;
+            uploadedImageMemory[item.model] = resultDataUrl;
+            state.data.productImages = {
+              ...(state.data.productImages || {}),
+              [item.model]: resultDataUrl
+            };
+            saveData(state.data);
+            renderProductImagePreview(item);
+            showToast(`Đã tải ảnh lên cho Model ${item.model}.`, 'success');
+          };
+          reader.onerror = () => {
+            showToast('Không thể đọc tệp ảnh, vui lòng thử lại.', 'error');
+          };
+          reader.readAsDataURL(file);
+          els.uploadProductImageInput.value = '';
+        });
+      }
+
+      if (els.removeProductImageBtn) {
+        els.removeProductImageBtn.addEventListener('click', () => {
+          const list = getFilteredList();
+          const item = getActiveDetailItem(list);
+          if (!item) return;
+          delete uploadedImageMemory[item.model];
+          if (state.data.productImages && state.data.productImages[item.model]) {
+            const nextImages = { ...state.data.productImages };
+            delete nextImages[item.model];
+            state.data.productImages = nextImages;
+            saveData(state.data);
+          }
+          renderProductImagePreview(item);
+          showToast(`Đã xóa ảnh của Model ${item.model}.`, 'info');
+        });
+      }
+
+      renderHeaderTitle();
+      renderStats();
+      renderTable();
+      switchMainTab('search');
+
+      startAutoSyncTimer();
+      syncAllData(true);
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && (syncConfig.url || syncConfig.subUrl)) {
+          syncAllData(true);
+        }
+      });
+
+      window.addEventListener('online', () => {
+        if (syncConfig.url || syncConfig.subUrl) {
+          syncAllData(true);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
